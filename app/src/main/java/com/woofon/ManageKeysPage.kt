@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.woofon.components.AddKeyDialog
@@ -68,9 +69,6 @@ fun ManageKeysPage(
         topBar = {
             TopAppBar(
                 title = { Text("SSH keys", style = MaterialTheme.typography.titleLarge) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                ),
                 navigationIcon = {
                     IconButton({
                         toContent()
@@ -80,7 +78,10 @@ fun ManageKeysPage(
                             contentDescription = null
                         )
                     }
-                }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent
+                ),
             )
         },
         floatingActionButton = {
@@ -89,7 +90,12 @@ fun ManageKeysPage(
                     filePicker.launch("*/*")
                 },
                 containerColor = MaterialTheme.colorScheme.surface,
-                elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 2.dp)
+                elevation = FloatingActionButtonDefaults.elevation(
+                    defaultElevation = 0.dp,
+                    pressedElevation = 0.dp,
+                    focusedElevation = 0.dp,
+                    hoveredElevation = 0.dp
+                ),
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,

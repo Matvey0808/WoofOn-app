@@ -53,9 +53,6 @@ fun SSHCard(
                     viewModel.addDeviceToList(model)
                 }
             ),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
         border = if (viewModel.listDevices.collectAsState().value.contains(model)) BorderStroke(
             2.dp,
             MaterialTheme.colorScheme.onPrimary

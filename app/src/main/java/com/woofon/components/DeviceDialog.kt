@@ -9,12 +9,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -70,9 +67,6 @@ fun DeviceDialog(
     Dialog(onDismissRequest = { viewModel.toggleDialog() }) {
         Card(
             modifier = Modifier.size(height = 360.dp, width = 300.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.background,
-            )
         ) {
             Column(
                 modifier = Modifier.fillMaxSize(),
@@ -104,9 +98,6 @@ fun DeviceDialog(
                     Spacer(Modifier.padding(vertical = 10.dp))
                     viewModel.ports.collectAsStateWithLifecycle().value.forEach { text ->
                         RadioButton(
-                            colors = RadioButtonDefaults.colors(
-                                selectedColor = MaterialTheme.colorScheme.surface
-                            ),
                             selected = (text == viewModel.selectedPort.collectAsStateWithLifecycle().value),
                             onClick = { viewModel.portSwitching(text) }
                         )
@@ -119,10 +110,6 @@ fun DeviceDialog(
                         .fillMaxWidth()
                         .padding(horizontal = 10.dp),
                     shape = RoundedCornerShape(6.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        contentColor = MaterialTheme.colorScheme.onSurface
-                    )
                 ) {
                     Text(
                         if (isEditing) "Save" else "Add",

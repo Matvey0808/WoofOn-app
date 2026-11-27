@@ -47,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -168,20 +169,10 @@ fun NavPage(
                             }
                         }
                     }
-                    if (mainViewModel.idPage.collectAsState().value == 1) {
-                        IconButton({
-                            toContent()
-                        }) {
-                            Icon(
-                                imageVector = Icons.Default.Key,
-                                contentDescription = null
-                            )
-                        }
-                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                ),
+                    containerColor = Color.Transparent
+                )
             )
         },
         bottomBar = {
@@ -235,7 +226,6 @@ fun NavPage(
                             }
                         },
                         modifier = Modifier.padding(bottom = 16.dp),
-                        containerColor = MaterialTheme.colorScheme.surface
                     ) {
                         Icon(
                             imageVector = Icons.Default.Devices,
@@ -260,7 +250,7 @@ fun NavPage(
                             toContent()
                         },
                         modifier = Modifier.padding(bottom = 16.dp),
-                        containerColor = MaterialTheme.colorScheme.surface
+//                        containerColor = MaterialTheme.colorScheme.surface
                     ) {
                         Icon(
                             imageVector = Icons.Default.Key,
@@ -276,7 +266,7 @@ fun NavPage(
                         hoveredElevation = 0.dp
                     ),
                     onClick = { isFabExpanded = !isFabExpanded },
-                    containerColor = MaterialTheme.colorScheme.surface
+//                    containerColor = MaterialTheme.colorScheme.surface
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,

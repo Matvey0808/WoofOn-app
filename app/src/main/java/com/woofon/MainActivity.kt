@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            WoofOnTheme(darkTheme = mainViewModel.isDarkTheme.collectAsStateWithLifecycle().value) {
+            WoofOnTheme {
                 AppNav()
             }
         }
