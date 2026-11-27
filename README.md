@@ -66,7 +66,7 @@ The debug APK is written to `app/build/outputs/apk/debug/`.
 ## Project structure
 
 ```
-app/src/main/java/com/example/woofon/
+app/src/main/java/com/woofon/
 ├── MainActivity.kt              # Entry point, applies theme and shows HomePage
 ├── HomePage.kt                  # Home screen: device list, FAB, selection actions
 ├── SettingsPage.kt              # Settings screen (SSH placeholder)

@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.woofon.data.viewmodels.MainViewModel
-import com.woofon.ui.theme.WoofOnTheme
+import com.woofon.theme.WoofOnTheme
 
 class MainActivity : ComponentActivity() {
     private val mainViewModel: MainViewModel by viewModels()

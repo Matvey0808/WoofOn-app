@@ -1,4 +1,4 @@
-package com.example.woofon
+package com.woofon
 
 import org.junit.Test
 

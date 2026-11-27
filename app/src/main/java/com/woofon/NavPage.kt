@@ -47,7 +47,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -96,7 +95,7 @@ fun NavPage(
                             shrinkTowards = Alignment.Start
                         )
                     ) {
-                        Text("WoofOn", fontWeight = FontWeight.Bold)
+                        Text("WoofOn", style = MaterialTheme.typography.titleLarge)
                     }
                 },
                 navigationIcon = {
@@ -124,7 +123,7 @@ fun NavPage(
                             Spacer(Modifier.padding(horizontal = 8.dp))
                             Text(
                                 text = if (isSelectHome) "${viewModelHome.listDevices.collectAsState().value.size}" else if (isSelectSSH) "${viewModelSSH.listDevices.collectAsState().value.size}" else "0",
-                                fontSize = 20.sp
+                                style = MaterialTheme.typography.titleLarge
                             )
                         }
                     }
@@ -193,13 +192,23 @@ fun NavPage(
                     selected = selected == Pages.WOL,
                     onClick = { mainViewModel.navigationPage(0) },
                     icon = { Icon(Icons.Default.Devices, contentDescription = null) },
-                    label = { Text("WOL") }
+                    label = {
+                        Text(
+                            "WOL",
+                            style = MaterialTheme.typography.titleSmall.copy(fontSize = 12.sp)
+                        )
+                    }
                 )
                 NavigationBarItem(
                     selected = selected == Pages.SSH,
                     onClick = { mainViewModel.navigationPage(1) },
                     icon = { Icon(Icons.Default.SettingsRemote, contentDescription = null) },
-                    label = { Text("SSH") }
+                    label = {
+                        Text(
+                            "SSH",
+                            style = MaterialTheme.typography.titleSmall.copy(fontSize = 12.sp)
+                        )
+                    }
                 )
             }
         },

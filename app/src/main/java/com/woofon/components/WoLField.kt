@@ -42,7 +42,7 @@ fun WoLField(
         ),
         visualTransformation = visualTransformation,
         modifier = Modifier.padding(horizontal = 26.dp, vertical = 6.dp),
-        label = { Text(label) },
+        label = { Text(label, style = MaterialTheme.typography.titleSmall) },
         trailingIcon = {
             if (viewModel.isError.collectAsStateWithLifecycle().value[error]) {
                 Icon(

@@ -1,5 +1,6 @@
 package com.woofon
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
@@ -38,7 +39,7 @@ fun AppNav(viewModelManageKeys: ManageKeysViewModel = viewModel()) {
                     )
                 }
 
-                else -> NavEntry(Unit) { Text("Unknown route") }
+                else -> NavEntry(Unit) { Text("Unknown route", style = MaterialTheme.typography.titleSmall) }
             }
         }
     )

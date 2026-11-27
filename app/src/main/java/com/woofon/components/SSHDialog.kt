@@ -16,9 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.woofon.data.viewmodels.ManageKeysViewModel
 import com.woofon.data.viewmodels.SSHViewModel
@@ -73,8 +71,7 @@ fun SSHDialog(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel)
             ) {
                 Text(
                     text = if (isEditing) "Edit Host" else "Add Host",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 20.sp,
+                    style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.padding(vertical = 14.dp)
                 )
                 fields.forEach { field ->
@@ -109,7 +106,10 @@ fun SSHDialog(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel)
                         contentColor = MaterialTheme.colorScheme.onSurface
                     )
                 ) {
-                    Text(text = if (isEditing) "Save" else "Add")
+                    Text(
+                        text = if (isEditing) "Save" else "Add",
+                        style = MaterialTheme.typography.titleSmall
+                    )
                 }
             }
         }

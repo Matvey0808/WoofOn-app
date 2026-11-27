@@ -1,4 +1,4 @@
-package com.woofon.ui.theme
+package com.woofon.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -7,9 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80,
     background = Color(0xFFFFFBFE),
     surface = Color(0xFFFFCC80),
     onPrimary = Color.White,
@@ -20,9 +17,6 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40,
     background = Color(0xFFFFF3E0),
     surface = Color(0xFFFFE0B2),
     onPrimary = Color.White,
@@ -41,6 +35,7 @@ fun WoofOnTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
+        typography = Typography,
         content = content
     )
 }
