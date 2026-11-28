@@ -43,7 +43,6 @@ fun AppNav(viewModelManageKeys: ManageKeysViewModel = viewModel()) {
                         }
                     })
                 }
-
                 is KeyPage -> NavEntry(key) {
                     ManageKeysPage(
                         toContent = {

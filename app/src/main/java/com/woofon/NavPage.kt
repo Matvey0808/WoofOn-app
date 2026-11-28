@@ -2,6 +2,7 @@ package com.woofon
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
@@ -250,7 +251,6 @@ fun NavPage(
                             toContent()
                         },
                         modifier = Modifier.padding(bottom = 16.dp),
-//                        containerColor = MaterialTheme.colorScheme.surface
                     ) {
                         Icon(
                             imageVector = Icons.Default.Key,
@@ -266,7 +266,6 @@ fun NavPage(
                         hoveredElevation = 0.dp
                     ),
                     onClick = { isFabExpanded = !isFabExpanded },
-//                    containerColor = MaterialTheme.colorScheme.surface
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,
@@ -280,10 +279,6 @@ fun NavPage(
         AnimatedContent(
             targetState = id,
             modifier = Modifier.padding(innerPadding),
-            transitionSpec = {
-                fadeIn(animationSpec = tween(durationMillis = 300)) togetherWith
-                        fadeOut(animationSpec = tween(durationMillis = 300))
-            },
             label = "pageFade"
         ) { page ->
             pages[page]()
