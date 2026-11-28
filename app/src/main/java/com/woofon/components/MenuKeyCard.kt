@@ -56,6 +56,7 @@ fun SelectedKeyCard(viewModel: SSHViewModel) {
         ) {
             Text(
                 viewModel.selectedKey.collectAsState().value?.title ?: "Do not use keys",
+                style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(horizontal = 12.dp)
             )
             Icon(
@@ -81,12 +82,12 @@ fun KeysDropdownMenu(viewModel: SSHViewModel, viewModelManageKey: ManageKeysView
             containerColor = MaterialTheme.colorScheme.background
         ) {
             DropdownMenuItem(
-                text = { Text("Do not use keys") },
+                text = { Text("Do not use keys", style = MaterialTheme.typography.titleSmall) },
                 onClick = { viewModel.selectKeyInMenu(notKeys = true) }
             )
             keyList.forEach { element ->
                 DropdownMenuItem(
-                    text = { Text(element.title) },
+                    text = { Text(element.title, style = MaterialTheme.typography.titleSmall) },
                     onClick = { viewModel.selectKeyInMenu(element) }
                 )
             }

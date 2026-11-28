@@ -33,7 +33,7 @@ fun SSHField(
             focusedIndicatorColor = MaterialTheme.colorScheme.surface
         ),
         modifier = Modifier.padding(horizontal = 26.dp, vertical = 6.dp),
-        label = { Text(label) },
+        label = { Text(label, style = MaterialTheme.typography.titleSmall) },
         trailingIcon = {
             if (viewModel.isError.collectAsState().value[error]) {
                 Icon(

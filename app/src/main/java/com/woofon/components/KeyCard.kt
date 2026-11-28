@@ -41,7 +41,7 @@ fun KeyCard(
                 .padding(horizontal = 10.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            Text(model.title)
+            Text(model.title, style = MaterialTheme.typography.titleMedium)
         }
     }
 }

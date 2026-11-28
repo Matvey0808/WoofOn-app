@@ -23,9 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.woofon.data.viewmodels.ManageKeysViewModel
@@ -48,8 +46,7 @@ fun AddKeyDialog(viewModel: ManageKeysViewModel, key: String) {
             ) {
                 Text(
                     "Add Key",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 20.sp,
+                    style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.padding(vertical = 14.dp)
                 )
                 Spacer(Modifier.padding(vertical = 6.dp))
@@ -63,7 +60,7 @@ fun AddKeyDialog(viewModel: ManageKeysViewModel, key: String) {
                         focusedIndicatorColor = MaterialTheme.colorScheme.surface
                     ),
                     modifier = Modifier.padding(horizontal = 26.dp, vertical = 6.dp),
-                    label = { Text("key name") },
+                    label = { Text("key name", style = MaterialTheme.typography.titleSmall) },
                     trailingIcon = {
                         if (viewModel.isError.collectAsStateWithLifecycle().value) {
                             Icon(
@@ -97,7 +94,7 @@ fun AddKeyDialog(viewModel: ManageKeysViewModel, key: String) {
                             contentColor = MaterialTheme.colorScheme.onSurface
                         )
                     ) {
-                        Text("Add")
+                        Text("Add", style = MaterialTheme.typography.titleSmall)
                     }
                 }
             }

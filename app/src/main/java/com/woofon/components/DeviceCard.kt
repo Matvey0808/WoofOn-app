@@ -19,7 +19,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.woofon.data.viewmodels.models.DeviceModel
 import com.woofon.data.viewmodels.HomeViewModel
 import com.woofon.network.sendMagicPacket
@@ -69,8 +68,8 @@ fun DeviceCard(
                 .padding(horizontal = 10.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            Text(deviceModel.title, fontSize = 18.sp)
-            Text(deviceModel.macAddress)
+            Text(deviceModel.title, style = MaterialTheme.typography.titleMedium)
+            Text(deviceModel.macAddress, style = MaterialTheme.typography.titleMedium)
         }
     }
 }

@@ -53,9 +53,6 @@ fun SSHCard(
                     viewModel.addDeviceToList(model)
                 }
             ),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
         border = if (viewModel.listDevices.collectAsState().value.contains(model)) BorderStroke(
             2.dp,
             MaterialTheme.colorScheme.onPrimary
@@ -68,8 +65,8 @@ fun SSHCard(
                 .padding(10.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            Text(model.deviceName)
-            Text("${model.username}@${model.host}")
+            Text(model.deviceName, style = MaterialTheme.typography.titleMedium)
+            Text("${model.username}@${model.host}", style = MaterialTheme.typography.titleMedium)
         }
     }
 }
