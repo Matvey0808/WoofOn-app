@@ -1,5 +1,6 @@
 package com.woofon.components
 
+import android.util.Log
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,18 +28,20 @@ import kotlinx.coroutines.launch
 @Composable
 fun DeviceCard(
     deviceModel: DeviceModel,
-    viewModel: HomeViewModel
+    sizeDeviceList: Int,
+    addDeviceToList: (DeviceModel) -> Unit,
+    listDevices: List<DeviceModel>
 ) {
     val scope = rememberCoroutineScope()
     OutlinedCard(
         modifier = Modifier
             .fillMaxWidth()
             .height(80.dp)
-            .padding(horizontal = 8.dp, vertical = 6.dp)
+            .padding(horizontal = 16.dp, vertical = 6.dp)
             .combinedClickable(
                 onClick = {
-                    if (viewModel.listDevices.value.isNotEmpty()) {
-                        viewModel.addDeviceToList(deviceModel)
+                    if (sizeDeviceList > 0) {
+                        addDeviceToList(deviceModel)
                     } else {
                         scope.launch {
                             sendMagicPacket(
@@ -50,13 +53,13 @@ fun DeviceCard(
                     }
                 },
                 onLongClick = {
-                    viewModel.addDeviceToList(deviceModel)
+                    addDeviceToList(deviceModel)
                 }
             ),
         colors = CardDefaults.outlinedCardColors(
             containerColor = MaterialTheme.colorScheme.surface,
         ),
-        border = if (viewModel.listDevices.collectAsState().value.contains(deviceModel)) BorderStroke(
+        border = if (listDevices.contains(deviceModel)) BorderStroke(
             2.dp,
             MaterialTheme.colorScheme.onPrimary
         ) else BorderStroke(2.dp, Color.Transparent),

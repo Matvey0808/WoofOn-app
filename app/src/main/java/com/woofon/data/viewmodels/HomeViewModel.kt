@@ -51,28 +51,26 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val listDevices: StateFlow<List<DeviceModel>> = _listDevices.asStateFlow()
 
     fun textInField(
-        deviceText: String,
-        macText: String,
-        broadcastText: String,
+        value: String,
         tag: TagsTextField
     ) {
         when (tag) {
             TagsTextField.DEVICE -> {
-                if (deviceText.length < _textDeviceName.value.length || deviceText.length <= 24) {
-                    _textDeviceName.value = deviceText
+                if (value.length < _textDeviceName.value.length || value.length <= 24) {
+                    _textDeviceName.value = value
                     _isError.value[0] = false
                 }
             }
 
             TagsTextField.MAC -> {
-                if (macText.length < _textMacAddress.value.length || macText.length <= 12) {
-                    _textMacAddress.value = macText
+                if (value.length < _textMacAddress.value.length || value.length <= 12) {
+                    _textMacAddress.value = value
                     _isError.value[1] = false
                 }
             }
 
             TagsTextField.BROADCAST -> {
-                _textBroadcastAddress.value = broadcastText
+                _textBroadcastAddress.value = value
                 _isError.value[2] = false
             }
         }

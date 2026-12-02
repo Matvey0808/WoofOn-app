@@ -23,13 +23,14 @@ import com.woofon.data.viewmodels.TagsTextField
 
 @Composable
 fun WoLField(
-    viewModel: HomeViewModel,
     label: String,
-    tag: TagsTextField,
     state: String,
     error: Int,
+    tag: TagsTextField,
     keyboardOpt: KeyboardType,
-    visualTransformation: VisualTransformation
+    visualTransformation: VisualTransformation,
+    isError: List<Boolean>,
+    textInField: (String, TagsTextField) -> Unit
 ) {
     TextField(
         colors = TextFieldDefaults.colors(
@@ -44,7 +45,7 @@ fun WoLField(
         modifier = Modifier.padding(horizontal = 26.dp, vertical = 6.dp),
         label = { Text(label, style = MaterialTheme.typography.titleSmall) },
         trailingIcon = {
-            if (viewModel.isError.collectAsStateWithLifecycle().value[error]) {
+            if (isError[error]) {
                 Icon(
                     imageVector = Icons.Default.ErrorOutline,
                     contentDescription = null
@@ -53,12 +54,7 @@ fun WoLField(
         },
         value = state,
         onValueChange = {
-            viewModel.textInField(
-                tag = tag,
-                deviceText = it,
-                macText = it,
-                broadcastText = it
-            )
+            textInField(it, tag)
         },
         keyboardOptions = KeyboardOptions(
             keyboardType = keyboardOpt

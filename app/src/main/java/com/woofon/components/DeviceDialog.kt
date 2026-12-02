@@ -20,9 +20,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.woofon.data.viewmodels.HomeViewModel
 import com.woofon.data.viewmodels.TagsTextField
+import com.woofon.data.viewmodels.models.DeviceModel
 
 private data class WoLFieldData(
     val label: String,
@@ -35,14 +34,25 @@ private data class WoLFieldData(
 
 @Composable
 fun DeviceDialog(
-    viewModel: HomeViewModel
+    isEdit: DeviceModel?,
+    deviceName: String,
+    macAddress: String,
+    broadcastAddress: String,
+    toggleDialog: () -> Unit,
+    ports: List<String> = listOf("7", "9"),
+    selectedPort: String,
+    portSwitching: (String) -> Unit,
+    saveDeviceCard: () -> Unit,
+    isError: List<Boolean>,
+    textInField: (String, TagsTextField) -> Unit
+
 ) {
-    val isEditing = viewModel.editingDevice.collectAsStateWithLifecycle().value != null
+    val isEditing = isEdit != null
     val fields = listOf(
         WoLFieldData(
             label = "Device Name",
             tag = TagsTextField.DEVICE,
-            state = viewModel.textDeviceName.collectAsStateWithLifecycle().value,
+            state = deviceName,
             error = 0,
             keyboardOpt = KeyboardType.Unspecified,
             visualTransformation = VisualTransformation.None
@@ -50,7 +60,7 @@ fun DeviceDialog(
         WoLFieldData(
             label = "MAC Address",
             tag = TagsTextField.MAC,
-            state = viewModel.textMacAddress.collectAsStateWithLifecycle().value,
+            state = macAddress,
             error = 1,
             keyboardOpt = KeyboardType.Unspecified,
             visualTransformation = MacVisualTransformation()
@@ -58,13 +68,13 @@ fun DeviceDialog(
         WoLFieldData(
             label = "Broadcast Address",
             tag = TagsTextField.BROADCAST,
-            state = viewModel.textBroadcastAddress.collectAsStateWithLifecycle().value,
+            state = broadcastAddress,
             error = 2,
             keyboardOpt = KeyboardType.Number,
-            visualTransformation = VisualTransformation.None
+            visualTransformation = VisualTransformation.None,
         )
     )
-    Dialog(onDismissRequest = { viewModel.toggleDialog() }) {
+    Dialog(onDismissRequest = { toggleDialog() }) {
         Card(
             modifier = Modifier.size(height = 360.dp, width = 300.dp),
         ) {
@@ -79,13 +89,14 @@ fun DeviceDialog(
                 )
                 fields.forEach { field ->
                     WoLField(
-                        viewModel,
-                        field.label,
+                        label = field.label,
                         tag = field.tag,
                         state = field.state,
                         error = field.error,
                         keyboardOpt = field.keyboardOpt,
-                        visualTransformation = field.visualTransformation
+                        visualTransformation = field.visualTransformation,
+                        isError = isError,
+                        textInField = textInField
                     )
                 }
                 Row(
@@ -96,16 +107,16 @@ fun DeviceDialog(
                 ) {
                     Text("Port", style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.padding(vertical = 10.dp))
-                    viewModel.ports.collectAsStateWithLifecycle().value.forEach { text ->
+                    ports.forEach { text ->
                         RadioButton(
-                            selected = (text == viewModel.selectedPort.collectAsStateWithLifecycle().value),
-                            onClick = { viewModel.portSwitching(text) }
+                            selected = (text == selectedPort),
+                            onClick = { portSwitching(text) }
                         )
                         Text(text, style = MaterialTheme.typography.titleSmall)
                     }
                 }
                 Button(
-                    onClick = { viewModel.saveDeviceCard() },
+                    onClick = { saveDeviceCard() },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 10.dp),
