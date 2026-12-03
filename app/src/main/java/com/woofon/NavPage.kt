@@ -2,7 +2,6 @@ package com.woofon
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
@@ -10,12 +9,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -28,7 +25,6 @@ import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
-import androidx.compose.material3.FloatingActionButtonElevation
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,11 +36,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -52,11 +48,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.woofon.components.DeviceCard
 import com.woofon.data.viewmodels.HomeViewModel
 import com.woofon.data.viewmodels.MainViewModel
 import com.woofon.data.viewmodels.ManageKeysViewModel
 import com.woofon.data.viewmodels.Pages
 import com.woofon.data.viewmodels.SSHViewModel
+import com.woofon.data.viewmodels.models.DeviceModel
+import com.woofon.data.viewmodels.models.SSHModel
+import com.woofon.theme.WoofOnTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,13 +75,61 @@ fun NavPage(
     )
     val isSelectHome by viewModelHome.isSelect.collectAsState()
     val isSelectSSH by viewModelSSH.isSelect.collectAsState()
-    var isFabExpanded by remember { mutableStateOf(false) }
+    val isFabExpanded = remember { mutableStateOf(false) }
     val fabRotation by animateFloatAsState(
-        targetValue = if (isFabExpanded) 45f else 0f,
+        targetValue = if (isFabExpanded.value) 45f else 0f,
         animationSpec = tween(durationMillis = 300),
         label = "fabRotation"
     )
 
+    NavPageContent(
+        isSelectHome = isSelectHome,
+        isSelectSSH = isSelectSSH,
+        isSelectDeviceCardHome = viewModelHome::isSelectDeviceCard,
+        isSelectDeviceCardSSH = viewModelSSH::isSelectDeviceCard,
+        listDevicesHome = viewModelHome.listDevices.collectAsState().value,
+        listDevicesSSH = viewModelSSH.listDevices.collectAsState().value,
+        editDevice = viewModelHome::editDeviceCard,
+        editSSH = viewModelSSH::editSSHCard,
+        deleteDevice = viewModelHome::deleteDeviceCard,
+        deleteSSH = viewModelSSH::deleteDevice,
+        selectedPage = selected,
+        indexPage = mainViewModel::navigationPage,
+        isFabExpanded = isFabExpanded,
+        id = id,
+        toggleDialogHome = viewModelHome::toggleDialog,
+        toggleDialogSSH = viewModelSSH::toggleDialog,
+        currentIdSSH = viewModelSSH.currentId.collectAsState().value,
+        toContent = toContent,
+        fabRotation = fabRotation,
+        pages = pages
+    )
+}
+
+@ExperimentalMaterial3Api
+@Composable
+private fun NavPageContent(
+    isSelectHome: Boolean,
+    isSelectSSH: Boolean,
+    isSelectDeviceCardHome: (Boolean) -> Unit,
+    isSelectDeviceCardSSH: (Boolean) -> Unit,
+    listDevicesHome: List<DeviceModel>,
+    listDevicesSSH: List<SSHModel>,
+    editDevice: (DeviceModel) -> Unit,
+    editSSH: (SSHModel) -> Unit,
+    deleteDevice: (List<Int>) -> Unit,
+    deleteSSH: (List<SSHModel>) -> Unit,
+    selectedPage: Pages,
+    indexPage: (Int) -> Unit,
+    isFabExpanded: MutableState<Boolean>,
+    id: Int,
+    toggleDialogHome: () -> Unit,
+    toggleDialogSSH: (String, Int) -> Unit,
+    currentIdSSH: Int,
+    toContent: () -> Unit,
+    fabRotation: Float,
+    pages: List<@Composable () -> Unit>
+) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -114,8 +162,8 @@ fun NavPage(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             IconButton({
-                                viewModelHome.isSelectDeviceCard(isBack = true)
-                                viewModelSSH.isSelectDeviceCard(isBack = true)
+                                isSelectDeviceCardHome(true)
+                                isSelectDeviceCardSSH(true)
                             }) {
                                 Icon(
                                     imageVector = Icons.Default.ArrowBack,
@@ -124,7 +172,7 @@ fun NavPage(
                             }
                             Spacer(Modifier.padding(horizontal = 8.dp))
                             Text(
-                                text = if (isSelectHome) "${viewModelHome.listDevices.collectAsState().value.size}" else if (isSelectSSH) "${viewModelSSH.listDevices.collectAsState().value.size}" else "0",
+                                text = if (isSelectHome) "${listDevicesHome.size}" else if (isSelectSSH) "${listDevicesSSH.size}" else "0",
                                 style = MaterialTheme.typography.titleLarge
                             )
                         }
@@ -145,12 +193,14 @@ fun NavPage(
                         Row {
                             IconButton(
                                 onClick = {
-                                    viewModelHome.listDevices.value.singleOrNull()
-                                        ?.let(viewModelHome::editDeviceCard)
-                                    viewModelSSH.listDevices.value.singleOrNull()
-                                        ?.let(viewModelSSH::editSSHCard)
+                                    listDevicesHome.singleOrNull()?.let { device ->
+                                        editDevice(device)
+                                    }
+                                    listDevicesSSH.singleOrNull()?.let { ssh ->
+                                        editSSH(ssh)
+                                    }
                                 },
-                                enabled = viewModelHome.listDevices.collectAsState().value.size == 1 || viewModelSSH.listDevices.collectAsState().value.size == 1
+                                enabled = listDevicesHome.size == 1 || listDevicesSSH.size == 1
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Edit,
@@ -159,8 +209,8 @@ fun NavPage(
                             }
                             IconButton(
                                 {
-                                    viewModelHome.deleteDeviceCard(viewModelHome.listDevices.value.map { it.id })
-                                    viewModelSSH.deleteDevice(viewModelSSH.listDevices.value)
+                                    deleteDevice(listDevicesHome.map { it.id })
+                                    deleteSSH(listDevicesSSH)
                                 }
                             ) {
                                 Icon(
@@ -181,8 +231,8 @@ fun NavPage(
                 containerColor = MaterialTheme.colorScheme.background,
             ) {
                 NavigationBarItem(
-                    selected = selected == Pages.WOL,
-                    onClick = { mainViewModel.navigationPage(0) },
+                    selected = selectedPage == Pages.WOL,
+                    onClick = { indexPage(0) },
                     icon = { Icon(Icons.Default.Devices, contentDescription = null) },
                     label = {
                         Text(
@@ -192,8 +242,8 @@ fun NavPage(
                     }
                 )
                 NavigationBarItem(
-                    selected = selected == Pages.SSH,
-                    onClick = { mainViewModel.navigationPage(1) },
+                    selected = selectedPage == Pages.SSH,
+                    onClick = { indexPage(1) },
                     icon = { Icon(Icons.Default.SettingsRemote, contentDescription = null) },
                     label = {
                         Text(
@@ -207,7 +257,7 @@ fun NavPage(
         floatingActionButton = {
             Column(horizontalAlignment = Alignment.End) {
                 AnimatedVisibility(
-                    visible = isFabExpanded,
+                    visible = isFabExpanded.value,
                     enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
                     exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
                 ) {
@@ -219,11 +269,11 @@ fun NavPage(
                             hoveredElevation = 0.dp
                         ),
                         onClick = {
-                            isFabExpanded = false
+                            isFabExpanded.value = false
                             if (id == 0) {
-                                viewModelHome.toggleDialog()
+                                toggleDialogHome()
                             } else if (id == 1) {
-                                viewModelSSH.toggleDialog("add", viewModelSSH.currentId.value)
+                                toggleDialogSSH("add", currentIdSSH)
                             }
                         },
                         modifier = Modifier.padding(bottom = 16.dp),
@@ -235,7 +285,7 @@ fun NavPage(
                     }
                 }
                 AnimatedVisibility(
-                    visible = isFabExpanded,
+                    visible = isFabExpanded.value,
                     enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
                     exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
                 ) {
@@ -247,7 +297,7 @@ fun NavPage(
                             hoveredElevation = 0.dp
                         ),
                         onClick = {
-                            isFabExpanded = false
+                            isFabExpanded.value = false
                             toContent()
                         },
                         modifier = Modifier.padding(bottom = 16.dp),
@@ -265,7 +315,7 @@ fun NavPage(
                         focusedElevation = 0.dp,
                         hoveredElevation = 0.dp
                     ),
-                    onClick = { isFabExpanded = !isFabExpanded },
+                    onClick = { isFabExpanded.value = !isFabExpanded.value },
                 ) {
                     Icon(
                         imageVector = Icons.Default.Add,
@@ -283,5 +333,70 @@ fun NavPage(
         ) { page ->
             pages[page]()
         }
+    }
+}
+
+@ExperimentalMaterial3Api
+@PreviewScreen
+@Composable
+private fun NavPagePreview() {
+    val isFabExpanded = remember { mutableStateOf(false) }
+    val fabRotation by animateFloatAsState(
+        targetValue = if (isFabExpanded.value) 45f else 0f,
+        animationSpec = tween(durationMillis = 300),
+        label = "fabRotation"
+    )
+    WoofOnTheme {
+        NavPageContent(
+            isSelectHome = false,
+            isSelectSSH = false,
+            isSelectDeviceCardHome = {},
+            isSelectDeviceCardSSH = {},
+            listDevicesHome = listOf(),
+            listDevicesSSH = listOf(),
+            editDevice = {},
+            editSSH = {},
+            deleteDevice = {},
+            deleteSSH = {},
+            selectedPage = Pages.WOL,
+            indexPage = {},
+            isFabExpanded = isFabExpanded,
+            id = 0,
+            toggleDialogHome = {},
+            toggleDialogSSH = { _, _ -> },
+            currentIdSSH = 0,
+            toContent = {},
+            fabRotation = fabRotation,
+            pages = listOf(
+                {
+                    HomeContent(
+                        devices = listOf(
+                            DeviceModel(
+                                id = 0,
+                                title = "My PC",
+                                macAddress = "33:33:33:44:44:44",
+                                broadcastAddress = "198.168.0.3",
+                                port = 9
+                            ),
+                            DeviceModel(
+                                id = 0,
+                                title = "My Laptop",
+                                macAddress = "11:11:11:55:55:55",
+                                broadcastAddress = "127.0.0.1",
+                                port = 9
+                            )
+                        ),
+                        itemContent = { items ->
+                            DeviceCard(
+                                deviceModel = items,
+                                sizeDeviceList = 0,
+                                addDeviceToList = {},
+                                listDevices = listOf()
+                            )
+                        }
+                    )
+                }
+            )
+        )
     }
 }
