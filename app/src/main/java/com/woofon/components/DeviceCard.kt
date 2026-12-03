@@ -72,7 +72,7 @@ fun DeviceCard(
             verticalArrangement = Arrangement.Center
         ) {
             Text(deviceModel.title, style = MaterialTheme.typography.titleMedium)
-            Text(deviceModel.macAddress, style = MaterialTheme.typography.titleMedium)
+            Text(deviceModel.macAddress.chunked(2).joinToString(":"), style = MaterialTheme.typography.titleMedium)
         }
     }
 }

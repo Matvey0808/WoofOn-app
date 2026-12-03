@@ -24,6 +24,7 @@ fun SSHField(
     error: Int
 ) {
     TextField(
+        singleLine = true,
         colors = TextFieldDefaults.colors(
             cursorColor = MaterialTheme.colorScheme.surface,
             focusedContainerColor = MaterialTheme.colorScheme.background,

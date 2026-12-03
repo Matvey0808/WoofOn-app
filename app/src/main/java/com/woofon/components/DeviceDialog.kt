@@ -70,7 +70,7 @@ fun DeviceDialog(
             tag = TagsTextField.BROADCAST,
             state = broadcastAddress,
             error = 2,
-            keyboardOpt = KeyboardType.Number,
+            keyboardOpt = KeyboardType.Unspecified,
             visualTransformation = VisualTransformation.None,
         )
     )

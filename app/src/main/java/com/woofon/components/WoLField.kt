@@ -17,8 +17,6 @@ import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.woofon.data.viewmodels.HomeViewModel
 import com.woofon.data.viewmodels.TagsTextField
 
 @Composable
@@ -33,6 +31,7 @@ fun WoLField(
     textInField: (String, TagsTextField) -> Unit
 ) {
     TextField(
+        singleLine = true,
         colors = TextFieldDefaults.colors(
             cursorColor = MaterialTheme.colorScheme.surface,
             focusedContainerColor = MaterialTheme.colorScheme.background,

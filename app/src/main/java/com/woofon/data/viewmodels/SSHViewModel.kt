@@ -137,7 +137,7 @@ class SSHViewModel(application: Application) : AndroidViewModel(application) {
         val textStateList =
             listOf(_textDeviceName.value, _textUsername.value, _textHost.value, _textPort.value)
         for ((i, j) in _isError.value.indices.zip(textStateList)) {
-            if (j.isEmpty()) {
+            if (j.trim().isEmpty()) {
                 _isError.value[i] = true
             } else {
                 _isError.value[i] = false
@@ -150,10 +150,10 @@ class SSHViewModel(application: Application) : AndroidViewModel(application) {
                     if (_editingDevice.value == null) {
                         dao.addSSH(ssh = SSHModel(
                             id = 0,
-                            username = username,
-                            deviceName = deviceName,
-                            host = host,
-                            port = port,
+                            username = username.trim(),
+                            deviceName = deviceName.trim(),
+                            host = host.trim(),
+                            port = port.trim(),
                             privateKey = privateKey,
                             password = password
                         )
@@ -164,10 +164,10 @@ class SSHViewModel(application: Application) : AndroidViewModel(application) {
                     dao.updateSSH(
                         ssh = SSHModel(
                             id = _editingDevice.value!!.id,
-                            username = _textUsername.value,
-                            deviceName = _textDeviceName.value,
-                            host = _textHost.value,
-                            port = _textPort.value,
+                            username = _textUsername.value.trim(),
+                            deviceName = _textDeviceName.value.trim(),
+                            host = _textHost.value.trim(),
+                            port = _textPort.value.trim(),
                             privateKey = _selectedKey.value?.content,
                             password = password
                         )

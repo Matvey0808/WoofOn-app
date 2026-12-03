@@ -64,7 +64,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
             TagsTextField.MAC -> {
                 if (value.length < _textMacAddress.value.length || value.length <= 12) {
-                    _textMacAddress.value = value
+                    _textMacAddress.value = value.replace(Regex("[^a-fA-F0-9]"), "")
                     _isError.value[1] = false
                 }
             }
@@ -102,7 +102,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             listOf(_textDeviceName.value, _textMacAddress.value, _textBroadcastAddress.value)
 
         for ((i, j) in _isError.value.indices.zip(textStateList)) {
-            if (j == "") {
+            if (j.trim().isEmpty()) {
                 _isError.value[i] = true
             } else {
                 _isError.value[i] = false
@@ -113,9 +113,9 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             val editingDevice = _editingDevice.value
             val deviceModel = DeviceModel(
                 id = editingDevice?.id ?: 0,
-                title = _textDeviceName.value,
-                macAddress = _textMacAddress.value,
-                broadcastAddress = _textBroadcastAddress.value,
+                title = _textDeviceName.value.trim(),
+                macAddress = _textMacAddress.value.trim(),
+                broadcastAddress = _textBroadcastAddress.value.trim(),
                 port = _selectedPort.value.toInt()
             )
             viewModelScope.launch {
