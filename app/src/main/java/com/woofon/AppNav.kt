@@ -1,9 +1,5 @@
 package com.woofon
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedContentScope
-import androidx.compose.animation.AnimatedContentTransitionScope
-import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
@@ -18,8 +14,6 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
-import androidx.navigation3.ui.defaultPopTransitionSpec
-import androidx.navigation3.ui.defaultTransitionSpec
 import com.woofon.data.viewmodels.ManageKeysViewModel
 
 object NavPage
@@ -32,6 +26,7 @@ fun AppNav(viewModelManageKeys: ManageKeysViewModel = viewModel()) {
     NavDisplay(
         transitionSpec = { fadeIn(tween(300)) togetherWith ExitTransition.None },
         popTransitionSpec = { EnterTransition.None togetherWith fadeOut(tween(300)) },
+        predictivePopTransitionSpec = { EnterTransition.None togetherWith fadeOut(tween(300)) },
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
         entryProvider = { key ->

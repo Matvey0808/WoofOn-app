@@ -31,6 +31,8 @@ fun SSHCard(
             .height(80.dp)
             .padding(horizontal = 16.dp, vertical = 6.dp)
             .combinedClickable(
+                indication = null,
+                interactionSource = null,
                 onClick = { onClick(model) },
                 onLongClick = { onLongClick(model) }
             ),

@@ -39,6 +39,8 @@ fun DeviceCard(
             .height(80.dp)
             .padding(horizontal = 16.dp, vertical = 6.dp)
             .combinedClickable(
+                indication = null,
+                interactionSource = null,
                 onClick = {
                     if (sizeDeviceList > 0) {
                         addDeviceToList(deviceModel)

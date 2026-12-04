@@ -29,6 +29,8 @@ fun KeyCard(
             .height(60.dp)
             .padding(horizontal = 16.dp, vertical = 6.dp)
             .clickable(
+                indication = null,
+                interactionSource = null,
                 onClick = {
                     Log.d("MODEL", "$model")
                 }
