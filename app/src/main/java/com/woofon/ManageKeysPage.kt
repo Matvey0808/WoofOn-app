@@ -31,9 +31,10 @@ import androidx.compose.ui.unit.dp
 import com.woofon.components.AddKeyDialog
 import com.woofon.components.KeyCard
 import com.woofon.data.viewmodels.ManageKeysViewModel
+import com.woofon.data.viewmodels.models.KeyModel
+import com.woofon.theme.WoofOnTheme
 import kotlinx.coroutines.flow.update
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ManageKeysPage(
     toContent: () -> Unit,
@@ -65,6 +66,27 @@ fun ManageKeysPage(
 
     val listKeys by viewModel.listKeys.collectAsState()
 
+    ManageKeysContent(
+        listKeys = listKeys,
+        toContent = toContent,
+        onAddClick = { filePicker.launch("*/*") }
+    )
+
+    when {
+        viewModel.isActiveDialog.collectAsState().value -> AddKeyDialog(
+            viewModel,
+            readUriFile.lastOrNull().orEmpty()
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ManageKeysContent(
+    listKeys: List<KeyModel>,
+    toContent: () -> Unit,
+    onAddClick: () -> Unit
+) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -86,9 +108,7 @@ fun ManageKeysPage(
         },
         floatingActionButton = {
             FloatingActionButton(
-                {
-                    filePicker.launch("*/*")
-                },
+                onAddClick,
                 containerColor = MaterialTheme.colorScheme.surface,
                 elevation = FloatingActionButtonDefaults.elevation(
                     defaultElevation = 0.dp,
@@ -116,10 +136,25 @@ fun ManageKeysPage(
             }
         }
     }
-    when {
-        viewModel.isActiveDialog.collectAsState().value -> AddKeyDialog(
-            viewModel,
-            readUriFile.last()
+}
+
+@PreviewScreen
+@Composable
+private fun ManageKeysPagePreview() {
+    WoofOnTheme {
+        ManageKeysContent(
+            listKeys = listOf(
+                KeyModel(
+                    title = "Work key",
+                    content = "-----BEGIN OPENSSH PRIVATE KEY-----"
+                ),
+                KeyModel(
+                    title = "Home key",
+                    content = "-----BEGIN OPENSSH PRIVATE KEY-----"
+                )
+            ),
+            toContent = {},
+            onAddClick = {}
         )
     }
 }

@@ -63,7 +63,7 @@ fun DeviceCard(
             2.dp,
             MaterialTheme.colorScheme.onPrimary
         ) else BorderStroke(2.dp, Color.Transparent),
-        shape = RoundedCornerShape(6.dp)
+        shape = RoundedCornerShape(16.dp)
     ) {
         Column(
             modifier = Modifier
