@@ -1,31 +1,45 @@
 package com.woofon.network
 
-import android.content.Context
+import android.util.Log
 import net.schmizz.sshj.SSHClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import net.schmizz.sshj.transport.verification.HostKeyVerifier
 import org.bouncycastle.jce.provider.BouncyCastleProvider
-import java.io.File
+import java.security.PublicKey
 import java.security.Security
 
 suspend fun shutdownComputer(
     host: String,
     username: String,
     port: Int = 22,
-    context: Context,
-    fileName: String
+    privateKey: String,
+    password: String
 ) {
     withContext(Dispatchers.IO) {
-        val privateKeyPath = getAssetsFile(context, fileName)
-
+        Log.d("ONE", "ACTION")
         SSHClient().use { ssh ->
             Security.removeProvider("BC")
             Security.insertProviderAt(BouncyCastleProvider(), 1)
+            ssh.addHostKeyVerifier(object : HostKeyVerifier {
+                override fun verify(hostname: String?, port: Int, key: PublicKey?): Boolean {
+                    return true
+                }
 
-            ssh.loadKnownHosts(getAssetsFile(context, "known_hosts"))
+                override fun findExistingAlgorithms(hostname: String?, port: Int): List<String?> {
+                    return emptyList()
+                }
+            })
+            Log.d("TWO", "ACTION")
             ssh.connect(host, port)
-//            ssh.authPublickey(username, ssh.loadKeys(privateKeyPath.absolutePath))
-            ssh.authPassword(username, "testpassword")
+            if (privateKey == "None") {
+                ssh.authPassword(username, password)
+                Log.d("SELECT", "PASSWORD")
+            } else {
+                val keyProvider = ssh.loadKeys(privateKey, null, null)
+                ssh.authPublickey(username, keyProvider)
+                Log.d("SELECT", "KEY")
+            }
             ssh.startSession().use { session ->
                 val command = session.exec("shutdown /s /t 0")
                 command.join()
@@ -36,17 +50,4 @@ suspend fun shutdownComputer(
             }
         }
     }
-}
-
-private fun getAssetsFile(context: Context, fileName: String): File {
-    val file = File(context.cacheDir, fileName)
-
-    if (!file.exists()) {
-        context.assets.open(fileName).use { inputStream ->
-            file.outputStream().use { outputStream ->
-                inputStream.copyTo(outputStream)
-            }
-        }
-    }
-    return file
 }

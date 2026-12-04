@@ -6,6 +6,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
 import com.woofon.components.PasswordDialog
 import com.woofon.components.SSHCard
 import com.woofon.components.SSHDialog
@@ -13,7 +15,10 @@ import com.woofon.data.viewmodels.ManageKeysViewModel
 import com.woofon.data.viewmodels.SSHViewModel
 import com.woofon.data.viewmodels.TagTextFieldSSH
 import com.woofon.data.viewmodels.models.SSHModel
+import com.woofon.network.shutdownComputer
 import com.woofon.theme.WoofOnTheme
+import kotlinx.coroutines.launch
+import net.schmizz.sshj.connection.channel.Window
 
 @Composable
 fun SSHPage(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel) {
@@ -21,6 +26,8 @@ fun SSHPage(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel) {
     val selectedDevices by viewModel.listDevices.collectAsState()
     val isActiveDialog by viewModel.isActiveDialog.collectAsState()
     val isActivePasswordDialog by viewModel.isActivePasswordDialog.collectAsState()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     SSHContent(
         sshList = sshList,
@@ -31,7 +38,15 @@ fun SSHPage(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel) {
             } else if (model.password == null) {
                 viewModel.toggleDialog(dialog = "password", id = model.id)
             } else {
-                Log.d("SSHCARD", "$model")
+                scope.launch {
+                    shutdownComputer(
+                        host = model.host,
+                        username = model.username,
+                        port = model.port.toInt(),
+                        privateKey = model.privateKey ?: "None",
+                        password = model.password ?: "None",
+                    )
+                }
             }
         },
         onCardLongClick = viewModel::addDeviceToList
