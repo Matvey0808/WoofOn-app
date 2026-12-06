@@ -38,6 +38,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         )
     private val _isSelect = MutableStateFlow(false)
     private val _isError = MutableStateFlow(mutableStateListOf(false, false, false))
+    private val _isMacFormatError = MutableStateFlow(false)
     private val _listDevices = MutableStateFlow<List<DeviceModel>>(emptyList())
     val textDeviceName: StateFlow<String> = _textDeviceName.asStateFlow()
     val textMacAddress: StateFlow<String> = _textMacAddress.asStateFlow()
@@ -47,6 +48,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val isActiveDialog: StateFlow<Boolean> = _isActiveDialog.asStateFlow()
     val editingDevice: StateFlow<DeviceModel?> = _editingDevice.asStateFlow()
     val isError: StateFlow<List<Boolean>> = _isError.asStateFlow()
+    val isMacFormatError: StateFlow<Boolean> = _isMacFormatError.asStateFlow()
     val isSelect: StateFlow<Boolean> = _isSelect.asStateFlow()
     val listDevices: StateFlow<List<DeviceModel>> = _listDevices.asStateFlow()
 
@@ -66,6 +68,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 if (value.length < _textMacAddress.value.length || value.length <= 12) {
                     _textMacAddress.value = value.replace(Regex("[^a-fA-F0-9]"), "")
                     _isError.value[1] = false
+                    _isMacFormatError.value = false
                 }
             }
 
@@ -94,6 +97,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         _textMacAddress.value = deviceModel.macAddress
         _textBroadcastAddress.value = deviceModel.broadcastAddress
         _selectedPort.value = deviceModel.port.toString()
+        _isMacFormatError.value = false
         _isActiveDialog.value = true
     }
 
@@ -109,7 +113,11 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
 
-        if (_isError.value.all { !it }) {
+        if (_textMacAddress.value.isNotEmpty()) {
+            _isMacFormatError.value = !isValidMacAddress(_textMacAddress.value)
+        }
+
+        if (_isError.value.all { !it } && !_isMacFormatError.value) {
             val editingDevice = _editingDevice.value
             val deviceModel = DeviceModel(
                 id = editingDevice?.id ?: 0,
@@ -168,5 +176,13 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         _textMacAddress.value = ""
         _textBroadcastAddress.value = ""
         _isError.value.fill(false)
+        _isMacFormatError.value = false
+    }
+
+    private fun isValidMacAddress(mac: String): Boolean {
+        val normalized = mac.replace(":", "").replace("-", "").trim()
+        return normalized.length == 12 && normalized.all {
+            it.isDigit() || it.lowercaseChar() in 'a'..'f'
+        }
     }
 }

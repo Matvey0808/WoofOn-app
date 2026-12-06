@@ -3,10 +3,9 @@ package com.woofon.components
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -29,7 +28,8 @@ private data class WoLFieldData(
     val state: String,
     val error: Int,
     val keyboardOpt: KeyboardType,
-    val visualTransformation: VisualTransformation
+    val visualTransformation: VisualTransformation,
+    val errorText: String? = null
 )
 
 @Composable
@@ -44,6 +44,7 @@ fun DeviceDialog(
     portSwitching: (String) -> Unit,
     saveDeviceCard: () -> Unit,
     isError: List<Boolean>,
+    isMacFormatError: Boolean,
     textInField: (String, TagsTextField) -> Unit
 
 ) {
@@ -63,7 +64,8 @@ fun DeviceDialog(
             state = macAddress,
             error = 1,
             keyboardOpt = KeyboardType.Unspecified,
-            visualTransformation = MacVisualTransformation()
+            visualTransformation = MacVisualTransformation(),
+            errorText = if (isMacFormatError) "Incorrect format mac" else null
         ),
         WoLFieldData(
             label = "Broadcast Address",
@@ -76,10 +78,10 @@ fun DeviceDialog(
     )
     Dialog(onDismissRequest = { toggleDialog() }) {
         Card(
-            modifier = Modifier.size(height = 360.dp, width = 300.dp),
+            modifier = Modifier.width(300.dp),
         ) {
             Column(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
@@ -96,6 +98,7 @@ fun DeviceDialog(
                         keyboardOpt = field.keyboardOpt,
                         visualTransformation = field.visualTransformation,
                         isError = isError,
+                        errorText = field.errorText,
                         textInField = textInField
                     )
                 }

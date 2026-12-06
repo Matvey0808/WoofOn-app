@@ -47,6 +47,7 @@ fun HomePage(
                 portSwitching = viewModel::portSwitching,
                 saveDeviceCard = viewModel::saveDeviceCard,
                 isError = viewModel.isError.collectAsState().value,
+                isMacFormatError = viewModel.isMacFormatError.collectAsState().value,
                 textInField = viewModel::textInField
             )
         }

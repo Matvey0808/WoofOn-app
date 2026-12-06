@@ -26,7 +26,6 @@ fun SSHPage(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel) {
     val selectedDevices by viewModel.listDevices.collectAsState()
     val isActiveDialog by viewModel.isActiveDialog.collectAsState()
     val isActivePasswordDialog by viewModel.isActivePasswordDialog.collectAsState()
-    val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
     SSHContent(
@@ -35,7 +34,8 @@ fun SSHPage(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel) {
         onCardClick = { model ->
             if (selectedDevices.isNotEmpty()) {
                 viewModel.addDeviceToList(model)
-            } else if (model.password == null) {
+                Log.d("MODEL", "$model")
+            } else if (model.password == null && model.privateKey == null) {
                 viewModel.toggleDialog(dialog = "password", id = model.id)
             } else {
                 scope.launch {
