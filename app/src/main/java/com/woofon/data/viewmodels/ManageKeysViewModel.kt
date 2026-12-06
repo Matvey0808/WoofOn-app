@@ -19,6 +19,8 @@ class ManageKeysViewModel(application: Application) : AndroidViewModel(applicati
     private val _textTitleKey = MutableStateFlow("")
     private val _isActiveDialog = MutableStateFlow(false)
     private val _isError = MutableStateFlow(false)
+    private val _listKeysSelected = MutableStateFlow<List<KeyModel>>(emptyList())
+    private val _isSelect = MutableStateFlow(false)
     private val db = KeyDatabase.getInstance(application)
     private val dao = db.getKeyDao()
     var listFilesUri = MutableStateFlow<List<Uri?>>(emptyList())
@@ -31,6 +33,8 @@ class ManageKeysViewModel(application: Application) : AndroidViewModel(applicati
     val textTitleKey: StateFlow<String> = _textTitleKey.asStateFlow()
     val isActiveDialog: StateFlow<Boolean> = _isActiveDialog.asStateFlow()
     val isError: StateFlow<Boolean> = _isError.asStateFlow()
+    val listKeysSelected: StateFlow<List<KeyModel>> = _listKeysSelected.asStateFlow()
+    val isSelect: StateFlow<Boolean> = _isSelect.asStateFlow()
 
     fun textInField(titleKey: String) {
         _textTitleKey.value = titleKey
@@ -61,5 +65,29 @@ class ManageKeysViewModel(application: Application) : AndroidViewModel(applicati
             list.dropLast(1)
         }
         Log.d("CANCEL", "${listFilesUri.value}")
+    }
+
+    fun isSelectKeyCard(isBack: Boolean = false) {
+        if (isBack) {
+            _listKeysSelected.value = emptyList()
+        }
+        _isSelect.value = _listKeysSelected.value.isNotEmpty()
+    }
+
+    fun addKeyToList(key: KeyModel) {
+        if (!_listKeysSelected.value.contains(key)) {
+            _listKeysSelected.value += key
+        } else {
+            _listKeysSelected.value -= key
+        }
+        isSelectKeyCard()
+    }
+
+    fun deleteKeys(keys: List<KeyModel>) {
+        viewModelScope.launch {
+            dao.deleteKey(keys)
+            _listKeysSelected.value = emptyList()
+            _isSelect.value = false
+        }
     }
 }

@@ -3,7 +3,15 @@ package com.woofon
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -11,6 +19,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
@@ -24,6 +33,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -65,11 +75,22 @@ fun ManageKeysPage(
     }
 
     val listKeys by viewModel.listKeys.collectAsState()
+    val selectedKeys by viewModel.listKeysSelected.collectAsState()
+    val isSelect by viewModel.isSelect.collectAsState()
 
     ManageKeysContent(
         listKeys = listKeys,
-        toContent = toContent,
-        onAddClick = { filePicker.launch("*/*") }
+        selectedKeys = selectedKeys,
+        isSelect = isSelect,
+        toContent = {
+            if (isSelect) viewModel.isSelectKeyCard(true) else toContent()
+        },
+        onAddClick = { filePicker.launch("*/*") },
+        onKeyClick = { key ->
+            if (selectedKeys.isNotEmpty()) viewModel.addKeyToList(key)
+        },
+        onKeyLongClick = viewModel::addKeyToList,
+        onDeleteClick = { viewModel.deleteKeys(selectedKeys) }
     )
 
     when {
@@ -84,21 +105,81 @@ fun ManageKeysPage(
 @Composable
 fun ManageKeysContent(
     listKeys: List<KeyModel>,
+    selectedKeys: List<KeyModel>,
+    isSelect: Boolean,
     toContent: () -> Unit,
-    onAddClick: () -> Unit
+    onAddClick: () -> Unit,
+    onKeyClick: (KeyModel) -> Unit,
+    onKeyLongClick: (KeyModel) -> Unit,
+    onDeleteClick: () -> Unit
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("SSH keys", style = MaterialTheme.typography.titleLarge) },
-                navigationIcon = {
-                    IconButton({
-                        toContent()
-                    }) {
-                        Icon(
-                            imageVector = Icons.Default.ArrowBack,
-                            contentDescription = null
+                title = {
+                    AnimatedVisibility(
+                        visible = !isSelect,
+                        enter = expandHorizontally(
+                            animationSpec = tween(durationMillis = 300),
+                            expandFrom = Alignment.Start
+                        ),
+                        exit = shrinkHorizontally(
+                            animationSpec = tween(durationMillis = 300),
+                            shrinkTowards = Alignment.Start
                         )
+                    ) {
+                        Text("SSH keys", style = MaterialTheme.typography.titleLarge)
+                    }
+                },
+                navigationIcon = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton({
+                            toContent()
+                        }) {
+                            Icon(
+                                imageVector = Icons.Default.ArrowBack,
+                                contentDescription = null
+                            )
+                        }
+                        AnimatedVisibility(
+                            visible = isSelect,
+                            enter = expandHorizontally(
+                                animationSpec = tween(durationMillis = 300),
+                                expandFrom = Alignment.Start
+                            ),
+                            exit = shrinkHorizontally(
+                                animationSpec = tween(durationMillis = 300),
+                                shrinkTowards = Alignment.Start
+                            )
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Spacer(Modifier.padding(horizontal = 8.dp))
+                                Text(
+                                    "${selectedKeys.size}",
+                                    style = MaterialTheme.typography.titleLarge
+                                )
+                            }
+                        }
+                    }
+                },
+                actions = {
+                    AnimatedVisibility(
+                        visible = isSelect,
+                        enter = expandHorizontally(
+                            animationSpec = tween(durationMillis = 300),
+                            expandFrom = Alignment.End
+                        ) + fadeIn(),
+                        exit = shrinkHorizontally(
+                            animationSpec = tween(durationMillis = 300),
+                            shrinkTowards = Alignment.End
+                        ) + fadeOut()
+                    ) {
+                        IconButton(onClick = onDeleteClick) {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = "Delete"
+                            )
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -131,7 +212,12 @@ fun ManageKeysContent(
         ) {
             LazyColumn {
                 items(listKeys) { element ->
-                    KeyCard(element)
+                    KeyCard(
+                        model = element,
+                        isSelected = selectedKeys.contains(element),
+                        onClick = onKeyClick,
+                        onLongClick = onKeyLongClick
+                    )
                 }
             }
         }
@@ -153,8 +239,13 @@ private fun ManageKeysPagePreview() {
                     content = "-----BEGIN OPENSSH PRIVATE KEY-----"
                 )
             ),
+            selectedKeys = emptyList(),
+            isSelect = false,
             toContent = {},
-            onAddClick = {}
+            onAddClick = {},
+            onKeyClick = {},
+            onKeyLongClick = {},
+            onDeleteClick = {}
         )
     }
 }
