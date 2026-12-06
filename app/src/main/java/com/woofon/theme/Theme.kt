@@ -1,5 +1,7 @@
 package com.woofon.theme
 
+import android.content.Context
+import android.content.res.Configuration
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
@@ -12,6 +14,8 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.sqlite.db.SupportSQLiteOpenHelper
+import com.woofon.data.viewmodels.MainViewModel
 
 private val DarkColorScheme = darkColorScheme(
     background = Color(0xFF232222),
@@ -71,4 +75,9 @@ fun WoofOnTheme(
         typography = Typography,
         content = content
     )
+}
+
+fun isSystemInDarkTheme(context: Context): Boolean {
+    val darkMode = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+    return darkMode == Configuration.UI_MODE_NIGHT_YES
 }

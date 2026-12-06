@@ -55,6 +55,7 @@ import com.woofon.data.viewmodels.MainViewModel
 import com.woofon.data.viewmodels.ManageKeysViewModel
 import com.woofon.data.viewmodels.Pages
 import com.woofon.data.viewmodels.SSHViewModel
+import com.woofon.data.viewmodels.SettingsViewModel
 import com.woofon.data.viewmodels.models.DeviceModel
 import com.woofon.data.viewmodels.models.SSHModel
 import com.woofon.theme.WoofOnTheme
@@ -66,6 +67,7 @@ fun NavPage(
     viewModelHome: HomeViewModel = viewModel(),
     viewModelSSH: SSHViewModel = viewModel(),
     viewModelManageKeys: ManageKeysViewModel = viewModel(),
+    viewModelSettings: SettingsViewModel = viewModel(),
     toContent: () -> Unit
 ) {
     val id by mainViewModel.idPage.collectAsState()
@@ -73,7 +75,7 @@ fun NavPage(
     val pages = listOf<@Composable () -> Unit>(
         { HomePage(viewModel = viewModelHome) },
         { SSHPage(viewModelSSH, viewModelManageKeys) },
-        { SettingsPage() }
+        { SettingsPage(viewModelSettings, mainViewModel) }
     )
     val isSelectHome by viewModelHome.isSelect.collectAsState()
     val isSelectSSH by viewModelSSH.isSelect.collectAsState()
