@@ -196,7 +196,7 @@ class SSHViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun selectKeyInMenu(
-        key: KeyModel = KeyModel("Null_title", "Null_content"),
+        key: KeyModel = KeyModel(title = "Null_title", content = "Null_content"),
         notKeys: Boolean = false
     ) {
         if (!notKeys) {
