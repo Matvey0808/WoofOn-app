@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Devices
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -71,7 +72,8 @@ fun NavPage(
     val selected by mainViewModel.selected.collectAsState()
     val pages = listOf<@Composable () -> Unit>(
         { HomePage(viewModel = viewModelHome) },
-        { SSHPage(viewModelSSH, viewModelManageKeys) }
+        { SSHPage(viewModelSSH, viewModelManageKeys) },
+        { SettingsPage() }
     )
     val isSelectHome by viewModelHome.isSelect.collectAsState()
     val isSelectSSH by viewModelSSH.isSelect.collectAsState()
@@ -252,76 +254,89 @@ private fun NavPageContent(
                         )
                     }
                 )
+                NavigationBarItem(
+                    selected = selectedPage == Pages.SETTINGS,
+                    onClick = { indexPage(2) },
+                    icon = { Icon(Icons.Default.Settings, contentDescription = null) },
+                    label = {
+                        Text(
+                            "Settings",
+                            style = MaterialTheme.typography.titleSmall.copy(fontSize = 12.sp)
+                        )
+                    }
+                )
             }
         },
         floatingActionButton = {
-            Column(horizontalAlignment = Alignment.End) {
-                AnimatedVisibility(
-                    visible = isFabExpanded.value,
-                    enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
-                    exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
-                ) {
-                    SmallFloatingActionButton(
+            if (selectedPage != Pages.SETTINGS) {
+                Column(horizontalAlignment = Alignment.End) {
+                    AnimatedVisibility(
+                        visible = isFabExpanded.value,
+                        enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+                        exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
+                    ) {
+                        SmallFloatingActionButton(
+                            elevation = FloatingActionButtonDefaults.elevation(
+                                defaultElevation = 0.dp,
+                                pressedElevation = 0.dp,
+                                focusedElevation = 0.dp,
+                                hoveredElevation = 0.dp
+                            ),
+                            onClick = {
+                                isFabExpanded.value = false
+                                if (id == 0) {
+                                    toggleDialogHome()
+                                } else if (id == 1) {
+                                    toggleDialogSSH("add", currentIdSSH)
+                                }
+                            },
+                            modifier = Modifier.padding(bottom = 16.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Devices,
+                                contentDescription = "Add device"
+                            )
+                        }
+                    }
+                    AnimatedVisibility(
+                        visible = isFabExpanded.value,
+                        enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+                        exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
+                    ) {
+                        SmallFloatingActionButton(
+                            elevation = FloatingActionButtonDefaults.elevation(
+                                defaultElevation = 0.dp,
+                                pressedElevation = 0.dp,
+                                focusedElevation = 0.dp,
+                                hoveredElevation = 0.dp
+                            ),
+                            onClick = {
+                                isFabExpanded.value = false
+                                toContent()
+                            },
+                            modifier = Modifier.padding(bottom = 16.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Key,
+                                contentDescription = "Keys"
+                            )
+                        }
+                    }
+                    FloatingActionButton(
                         elevation = FloatingActionButtonDefaults.elevation(
                             defaultElevation = 0.dp,
                             pressedElevation = 0.dp,
                             focusedElevation = 0.dp,
                             hoveredElevation = 0.dp
                         ),
-                        onClick = {
-                            isFabExpanded.value = false
-                            if (id == 0) {
-                                toggleDialogHome()
-                            } else if (id == 1) {
-                                toggleDialogSSH("add", currentIdSSH)
-                            }
-                        },
-                        modifier = Modifier.padding(bottom = 16.dp),
+                        onClick = { isFabExpanded.value = !isFabExpanded.value },
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Devices,
-                            contentDescription = "Add device"
+                            imageVector = Icons.Default.Add,
+                            contentDescription = "Add",
+                            modifier = Modifier.rotate(fabRotation)
                         )
                     }
-                }
-                AnimatedVisibility(
-                    visible = isFabExpanded.value,
-                    enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
-                    exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
-                ) {
-                    SmallFloatingActionButton(
-                        elevation = FloatingActionButtonDefaults.elevation(
-                            defaultElevation = 0.dp,
-                            pressedElevation = 0.dp,
-                            focusedElevation = 0.dp,
-                            hoveredElevation = 0.dp
-                        ),
-                        onClick = {
-                            isFabExpanded.value = false
-                            toContent()
-                        },
-                        modifier = Modifier.padding(bottom = 16.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Key,
-                            contentDescription = "Keys"
-                        )
-                    }
-                }
-                FloatingActionButton(
-                    elevation = FloatingActionButtonDefaults.elevation(
-                        defaultElevation = 0.dp,
-                        pressedElevation = 0.dp,
-                        focusedElevation = 0.dp,
-                        hoveredElevation = 0.dp
-                    ),
-                    onClick = { isFabExpanded.value = !isFabExpanded.value },
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = "Add",
-                        modifier = Modifier.rotate(fabRotation)
-                    )
                 }
             }
         }

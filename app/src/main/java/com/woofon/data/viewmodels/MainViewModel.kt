@@ -8,7 +8,8 @@ import kotlinx.coroutines.flow.asStateFlow
 
 enum class Pages {
     WOL,
-    SSH
+    SSH,
+    SETTINGS
 }
 class MainViewModel : ViewModel() {
     private val _isDarkTheme = MutableStateFlow(false)
@@ -31,6 +32,9 @@ class MainViewModel : ViewModel() {
             }
             1 -> {
                 _selected.value = Pages.SSH
+            }
+            2 -> {
+                _selected.value = Pages.SETTINGS
             }
         }
         Log.d("SELECTED", "${_selected.value}")
