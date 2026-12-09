@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.woofon.components.SettingsCard
+import com.woofon.data.preferences.ThemeMode
 import com.woofon.data.viewmodels.MainViewModel
 import com.woofon.data.viewmodels.SettingsViewModel
 import com.woofon.theme.Typography
@@ -51,8 +52,8 @@ fun SettingsPage(viewModelSettings: SettingsViewModel, viewModelMain: MainViewMo
 fun SettingsContent(
     toggleDialog: () -> Unit,
     isActiveDialog: Boolean,
-    selectedTheme: String,
-    switchingTheme: (String) -> Unit
+    selectedTheme: ThemeMode,
+    switchingTheme: (ThemeMode) -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -82,7 +83,7 @@ fun SettingsContent(
                 verticalArrangement = Arrangement.Center
             ) {
                 Text("Theme", fontWeight = FontWeight.Bold)
-                Text(selectedTheme, fontSize = 14.sp)
+                Text(selectedTheme.label, fontSize = 14.sp)
             }
         }
         when {
@@ -97,17 +98,17 @@ fun SettingsContent(
 @Composable
 private fun SettingsPagePreview() {
     WoofOnTheme {
-        SettingsContent({}, false, "Dark", {})
+        SettingsContent({}, false, ThemeMode.DARK, {})
     }
 }
 
 @Composable
 fun SwitchingThemeDialog(
     toggleDialog: () -> Unit,
-    selectedTheme: String,
-    switchingTheme: (String) -> Unit
+    selectedTheme: ThemeMode,
+    switchingTheme: (ThemeMode) -> Unit
 ) {
-    val radioOptions = listOf("Dark", "Light", "System")
+    val radioOptions = listOf(ThemeMode.DARK, ThemeMode.LIGHT, ThemeMode.SYSTEM)
     Dialog(toggleDialog) {
         Card(
             modifier = Modifier.size(width = 210.dp, height = 240.dp)
@@ -126,7 +127,7 @@ fun SwitchingThemeDialog(
                             selected = selectedTheme == theme,
                             onClick = { switchingTheme(theme) }
                         )
-                        Text(theme, style = Typography.titleMedium)
+                        Text(theme.label, style = Typography.titleMedium)
                     }
                 }
             }

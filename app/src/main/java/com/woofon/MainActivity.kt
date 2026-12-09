@@ -5,10 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.woofon.data.preferences.ThemeMode
 import com.woofon.data.viewmodels.MainViewModel
 import com.woofon.theme.WoofOnTheme
-import com.woofon.theme.isSystemInDarkTheme
 
 class MainActivity : ComponentActivity() {
     private val mainViewModel: MainViewModel by viewModels()
@@ -16,11 +18,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            var themeMode = isSystemInDarkTheme(this)
-            if (mainViewModel.selectedTheme.collectAsState().value != "System") {
-                themeMode = mainViewModel.isDarkTheme.collectAsState().value
-            } else {
-                themeMode = isSystemInDarkTheme(this)
+            val selectedTheme by mainViewModel.selectedTheme.collectAsState()
+            val themeMode = when (selectedTheme) {
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+                ThemeMode.LIGHT -> false
+                ThemeMode.DARK -> true
             }
             WoofOnTheme(themeMode) {
                 AppNav()

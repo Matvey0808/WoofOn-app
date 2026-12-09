@@ -1,36 +1,38 @@
 package com.woofon.data.viewmodels
 
+import android.app.Application
 import android.util.Log
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.woofon.data.preferences.ThemeMode
+import com.woofon.data.preferences.ThemePreferences
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 enum class Pages {
     WOL,
     SSH,
     SETTINGS
 }
-class MainViewModel : ViewModel() {
-    private val _isDarkTheme = MutableStateFlow(false)
+class MainViewModel(application: Application) : AndroidViewModel(application) {
+    private val themePreferences = ThemePreferences(application)
     private val _idPage = MutableStateFlow(0)
     private val _selected = MutableStateFlow(Pages.WOL)
-    val isDarkTheme: StateFlow<Boolean> = _isDarkTheme.asStateFlow()
     val idPage: StateFlow<Int> = _idPage.asStateFlow()
     val selected: StateFlow<Pages> = _selected.asStateFlow()
-    private val _selectedTheme = MutableStateFlow("System")
-    val selectedTheme: StateFlow<String> = _selectedTheme.asStateFlow()
+    val selectedTheme: StateFlow<ThemeMode> = themePreferences.themeMode.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.Eagerly,
+        initialValue = ThemeMode.SYSTEM
+    )
 
-    fun switchingTheme(selectedTheme: String) {
-        if (selectedTheme == "Light") {
-            _isDarkTheme.value = false
-            _selectedTheme.value = "Light"
-        } else if (selectedTheme == "Dark") {
-            _isDarkTheme.value = true
-            _selectedTheme.value = "Dark"
-        } else {
-            _selectedTheme.value = "System"
+    fun switchingTheme(theme: ThemeMode) {
+        viewModelScope.launch {
+            themePreferences.setThemeMode(theme)
         }
     }
 
