@@ -2,11 +2,13 @@ package com.woofon
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
@@ -41,8 +43,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -150,7 +155,43 @@ private fun NavPageContent(
                             shrinkTowards = Alignment.Start
                         )
                     ) {
-                        Text("WoofOn", style = MaterialTheme.typography.titleLarge)
+                        var navCount by remember { mutableIntStateOf(0) }
+                        val titleByKey = remember { mutableStateMapOf<Int, String>() }
+
+                        remember(id) {
+                            navCount++
+                            titleByKey[navCount] = when (id) {
+                                0 -> "WoofOn"
+                                1 -> "SSH"
+                                else -> "Settings"
+                            }
+                        }
+
+                        AnimatedContent(
+                            targetState = navCount,
+                            transitionSpec = {
+                                (
+                                    slideInHorizontally(
+                                        animationSpec = tween(durationMillis = 700)
+                                    ) { fullWidth -> -fullWidth } +
+                                        fadeIn(
+                                            animationSpec = tween(
+                                                durationMillis = 1350,
+                                                delayMillis = 250,
+                                                easing = FastOutSlowInEasing
+                                            )
+                                        )
+                                    ).togetherWith(
+                                        fadeOut(animationSpec = tween(durationMillis = 100))
+                                    )
+                            },
+                            label = "appBarTitleFade"
+                        ) { key ->
+                            Text(
+                                text = titleByKey[key].orEmpty(),
+                                style = MaterialTheme.typography.titleLarge
+                            )
+                        }
                     }
                 },
                 navigationIcon = {
