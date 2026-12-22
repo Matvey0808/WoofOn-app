@@ -1,6 +1,9 @@
 package com.woofon
 
+import android.content.Context
 import android.net.Uri
+import android.provider.OpenableColumns
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -45,6 +48,26 @@ import com.woofon.data.viewmodels.models.KeyModel
 import com.woofon.theme.WoofOnTheme
 import kotlinx.coroutines.flow.update
 
+private val ALLOWED_KEY_EXTENSIONS = setOf("pub", "txt", "pem", "key")
+
+private fun isAllowedKeyFile(context: Context, uri: Uri): Boolean {
+    val fileName = runCatching {
+        context.contentResolver.query(
+            uri,
+            arrayOf(OpenableColumns.DISPLAY_NAME),
+            null,
+            null,
+            null
+        )?.use { cursor ->
+            val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+            if (index != -1 && cursor.moveToFirst()) cursor.getString(index) else null
+        }
+    }.getOrNull() ?: uri.lastPathSegment.orEmpty()
+
+    val extension = fileName.substringAfterLast('.', missingDelimiterValue = "").lowercase()
+    return extension in ALLOWED_KEY_EXTENSIONS
+}
+
 @Composable
 fun ManageKeysPage(
     toContent: () -> Unit,
@@ -56,8 +79,16 @@ fun ManageKeysPage(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
-            uriFile.update { it + uri }
-            viewModel.toggleDialog()
+            if (isAllowedKeyFile(context, uri)) {
+                uriFile.update { it + uri }
+                viewModel.toggleDialog()
+            } else {
+                Toast.makeText(
+                    context,
+                    "Можно выбрать только текстовый файл",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
         }
     }
 
