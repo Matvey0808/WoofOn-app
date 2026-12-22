@@ -1,13 +1,18 @@
 package com.woofon
 
 import android.util.Log
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import com.woofon.components.EmptyListPlaceholder
 import com.woofon.components.PasswordDialog
 import com.woofon.components.SSHCard
 import com.woofon.components.SSHDialog
@@ -68,13 +73,21 @@ fun SSHContent(
     onCardClick: (SSHModel) -> Unit,
     onCardLongClick: (SSHModel) -> Unit
 ) {
-    LazyColumn {
-        items(sshList) { element ->
-            SSHCard(
-                model = element,
-                isSelected = selectedDevices.contains(element),
-                onClick = onCardClick,
-                onLongClick = onCardLongClick
+    Box(modifier = Modifier.fillMaxSize()) {
+        LazyColumn {
+            items(sshList) { element ->
+                SSHCard(
+                    model = element,
+                    isSelected = selectedDevices.contains(element),
+                    onClick = onCardClick,
+                    onLongClick = onCardLongClick
+                )
+            }
+        }
+        if (sshList.isEmpty()) {
+            EmptyListPlaceholder(
+                text = "Нет добавленных SSH-подключений.\nДобавьте первое подключение кнопкой «+»",
+                modifier = Modifier.fillMaxSize()
             )
         }
     }

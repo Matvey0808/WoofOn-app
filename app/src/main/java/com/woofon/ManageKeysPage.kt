@@ -12,6 +12,7 @@ import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -42,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.woofon.components.AddKeyDialog
+import com.woofon.components.EmptyListPlaceholder
 import com.woofon.components.KeyCard
 import com.woofon.data.viewmodels.ManageKeysViewModel
 import com.woofon.data.viewmodels.models.KeyModel
@@ -241,13 +243,21 @@ fun ManageKeysContent(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            LazyColumn {
-                items(listKeys) { element ->
-                    KeyCard(
-                        model = element,
-                        isSelected = selectedKeys.contains(element),
-                        onClick = onKeyClick,
-                        onLongClick = onKeyLongClick
+            Box(modifier = Modifier.fillMaxSize()) {
+                LazyColumn {
+                    items(listKeys) { element ->
+                        KeyCard(
+                            model = element,
+                            isSelected = selectedKeys.contains(element),
+                            onClick = onKeyClick,
+                            onLongClick = onKeyLongClick
+                        )
+                    }
+                }
+                if (listKeys.isEmpty()) {
+                    EmptyListPlaceholder(
+                        text = "Нет добавленных SSH-ключей.\nДобавьте первый ключ кнопкой «+»",
+                        modifier = Modifier.fillMaxSize()
                     )
                 }
             }

@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -346,6 +347,9 @@ private fun NavPageContent(
         AnimatedContent(
             targetState = id,
             modifier = Modifier.padding(innerPadding),
+            transitionSpec = {
+                fadeIn(tween(durationMillis = 400)) togetherWith fadeOut(tween(durationMillis = 400))
+            },
             label = "pageFade"
         ) { page ->
             pages[page]()

@@ -1,11 +1,16 @@
 package com.woofon
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import com.woofon.components.DeviceDialog
+import com.woofon.components.EmptyListPlaceholder
 import com.woofon.data.viewmodels.HomeViewModel
 import com.woofon.components.DeviceCard
 import com.woofon.data.viewmodels.models.DeviceModel
@@ -17,6 +22,7 @@ fun HomePage(
 ) {
     val devices by viewModel.devices.collectAsState()
     val listSelectedDevice by viewModel.listDevices.collectAsState()
+    val sendingDeviceId by viewModel.sendingDeviceId.collectAsState()
     val isActiveDialog by viewModel.isActiveDialog.collectAsState()
     val selectedPort by viewModel.selectedPort.collectAsState()
     val deviceName by viewModel.textDeviceName.collectAsState()
@@ -30,7 +36,9 @@ fun HomePage(
                 deviceModel = items,
                 sizeDeviceList = listSelectedDevice.size,
                 addDeviceToList = { viewModel.addDeviceToList(items) },
-                listDevices = listSelectedDevice
+                listDevices = listSelectedDevice,
+                isSending = sendingDeviceId == items.id,
+                onWakeClick = { viewModel.wakeDevice(items) }
             )
         },
     )
@@ -59,9 +67,17 @@ fun HomeContent(
     devices: List<DeviceModel>,
     itemContent: @Composable (DeviceModel) -> Unit,
 ) {
-    LazyColumn {
-        items(devices) { items ->
-            itemContent(items)
+    Box(modifier = Modifier.fillMaxSize()) {
+        LazyColumn {
+            items(devices) { items ->
+                itemContent(items)
+            }
+        }
+        if (devices.isEmpty()) {
+            EmptyListPlaceholder(
+                text = "Нет добавленных устройств.\nДобавьте первое устройство кнопкой «+»",
+                modifier = Modifier.fillMaxSize()
+            )
         }
     }
 }

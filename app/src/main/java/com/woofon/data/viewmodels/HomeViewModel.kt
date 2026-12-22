@@ -7,6 +7,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.woofon.data.viewmodels.db.DeviceDatabase
 import com.woofon.data.viewmodels.models.DeviceModel
+import com.woofon.network.sendMagicPacket
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,6 +22,12 @@ enum class TagsTextField {
     MAC,
     BROADCAST
 }
+
+/** Минимальная длительность пульсации карточки при отправке Wake-on-LAN, мс */
+private const val MIN_PULSE_DURATION_MS = 1500L
+
+/** Сколько ещё мс пульсация продолжает работать после выполнения команды (плавное завершение) */
+private const val PULSE_TAIL_DURATION_MS = 700L
 
 class HomeViewModel(application: Application) : AndroidViewModel(application) {
     private val _textDeviceName = MutableStateFlow("")
@@ -51,6 +60,42 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val isMacFormatError: StateFlow<Boolean> = _isMacFormatError.asStateFlow()
     val isSelect: StateFlow<Boolean> = _isSelect.asStateFlow()
     val listDevices: StateFlow<List<DeviceModel>> = _listDevices.asStateFlow()
+    /** id устройства, для которого сейчас отправляется Wake-on-LAN пакет (пульсирует карточка) */
+    private val _sendingDeviceId = MutableStateFlow<Int?>(null)
+    val sendingDeviceId: StateFlow<Int?> = _sendingDeviceId.asStateFlow()
+
+    /**
+     * Отправляет Wake-on-LAN пакет устройству.
+     * Пока команда не выполнена, в [sendingDeviceId] лежит id устройства —
+     * карточка в это время пульсирует цветом.
+     */
+    fun wakeDevice(device: DeviceModel) {
+        // Не запускаем повторную отправку, пока предыдущая идёт
+        if (_sendingDeviceId.value != null) return
+        viewModelScope.launch {
+            _sendingDeviceId.value = device.id
+            try {
+                coroutineScope {
+                    // Сама отправка пакета
+                    launch {
+                        sendMagicPacket(
+                            mac = device.macAddress,
+                            broadcast = device.broadcastAddress,
+                            port = device.port
+                        )
+                    }
+                    // Минимальное время показа анимации, чтобы она была заметна
+                    // (UDP-отправка завершается почти мгновенно)
+                    launch { delay(MIN_PULSE_DURATION_MS) }
+                }
+                // Даём анимации ещё немного поработать после выполнения команды,
+                // чтобы она успела плавно завершиться, а не оборвалась резко
+                delay(PULSE_TAIL_DURATION_MS)
+            } finally {
+                _sendingDeviceId.value = null
+            }
+        }
+    }
 
     fun textInField(
         value: String,
