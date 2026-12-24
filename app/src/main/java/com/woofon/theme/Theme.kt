@@ -14,13 +14,11 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
-import androidx.sqlite.db.SupportSQLiteOpenHelper
-import com.woofon.data.viewmodels.MainViewModel
 
 private val DarkColorScheme = darkColorScheme(
     background = Color(0xFF232222),
     onBackground = Color(0xFFC1BEC9),
-    surfaceContainerHighest = Color(0xFF232222),
+    surfaceContainerHighest = Color(0xFFC1BEC9),
     onSurfaceVariant = Color(0xFFC1BEC9),
     surface = Color(0xFF3B2D2D),
     onSurface = Color(0xFFC1BEC9),

@@ -60,20 +60,24 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val isMacFormatError: StateFlow<Boolean> = _isMacFormatError.asStateFlow()
     val isSelect: StateFlow<Boolean> = _isSelect.asStateFlow()
     val listDevices: StateFlow<List<DeviceModel>> = _listDevices.asStateFlow()
-    /** id устройства, для которого сейчас отправляется Wake-on-LAN пакет (пульсирует карточка) */
-    private val _sendingDeviceId = MutableStateFlow<Int?>(null)
-    val sendingDeviceId: StateFlow<Int?> = _sendingDeviceId.asStateFlow()
+    /** Количество активных отправок для каждого устройства */
+    private val sendingCounts = mutableMapOf<Int, Int>()
+
+    /** id устройств, для которых сейчас отправляется Wake-on-LAN пакет (их карточки пульсируют) */
+    private val _sendingDeviceIds = MutableStateFlow<Set<Int>>(emptySet())
+    val sendingDeviceIds: StateFlow<Set<Int>> = _sendingDeviceIds.asStateFlow()
 
     /**
      * Отправляет Wake-on-LAN пакет устройству.
-     * Пока команда не выполнена, в [sendingDeviceId] лежит id устройства —
-     * карточка в это время пульсирует цветом.
+     * Пока команда не выполнена, id устройства находится в [sendingDeviceIds] —
+     * карточка в это время пульсирует цветом. Несколько устройств могут
+     * отправляться одновременно.
      */
     fun wakeDevice(device: DeviceModel) {
-        // Не запускаем повторную отправку, пока предыдущая идёт
-        if (_sendingDeviceId.value != null) return
+        val id = device.id
+        sendingCounts[id] = (sendingCounts[id] ?: 0) + 1
+        _sendingDeviceIds.value = _sendingDeviceIds.value + id
         viewModelScope.launch {
-            _sendingDeviceId.value = device.id
             try {
                 coroutineScope {
                     // Сама отправка пакета
@@ -92,7 +96,13 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
                 // чтобы она успела плавно завершиться, а не оборвалась резко
                 delay(PULSE_TAIL_DURATION_MS)
             } finally {
-                _sendingDeviceId.value = null
+                val remaining = (sendingCounts[id] ?: 1) - 1
+                if (remaining <= 0) {
+                    sendingCounts.remove(id)
+                    _sendingDeviceIds.value = _sendingDeviceIds.value - id
+                } else {
+                    sendingCounts[id] = remaining
+                }
             }
         }
     }

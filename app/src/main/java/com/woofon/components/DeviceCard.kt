@@ -26,8 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -45,7 +43,7 @@ fun DeviceCard(
     isSending: Boolean = false,
     onWakeClick: (DeviceModel) -> Unit = {}
 ) {
-    val pulseFraction = rememberCardPulse(active = isSending)
+    val pulseFraction = rememberCardPulse()
     val pulseBlend by animateFloatAsState(
         targetValue = if (isSending) 1f else 0f,
         animationSpec = tween(durationMillis = 400),
@@ -98,12 +96,9 @@ fun DeviceCard(
 }
 
 @Composable
-private fun rememberCardPulse(active: Boolean): State<Float> {
-    val pulseState = remember { mutableStateOf(0f) }
-    if (!active) return pulseState
-
+private fun rememberCardPulse(): State<Float> {
     val transition = rememberInfiniteTransition(label = "deviceCardPulse")
-    pulseState.value = transition.animateFloat(
+    return transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -111,6 +106,5 @@ private fun rememberCardPulse(active: Boolean): State<Float> {
             repeatMode = RepeatMode.Reverse
         ),
         label = "deviceCardPulseFraction"
-    ).value
-    return pulseState
+    )
 }

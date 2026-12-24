@@ -25,6 +25,7 @@ suspend fun sendMagicPacket(mac: String, broadcast: String, port: Int) {
 
             val address = InetAddress.getByName(broadcast)
             val packet = DatagramPacket(packetByte, packetByte.size, address, port)
+            Log.d("TEST", "$mac")
 
             DatagramSocket().use { socket ->
                 socket.broadcast = true

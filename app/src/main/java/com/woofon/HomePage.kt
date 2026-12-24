@@ -22,7 +22,7 @@ fun HomePage(
 ) {
     val devices by viewModel.devices.collectAsState()
     val listSelectedDevice by viewModel.listDevices.collectAsState()
-    val sendingDeviceId by viewModel.sendingDeviceId.collectAsState()
+    val sendingDeviceIds by viewModel.sendingDeviceIds.collectAsState()
     val isActiveDialog by viewModel.isActiveDialog.collectAsState()
     val selectedPort by viewModel.selectedPort.collectAsState()
     val deviceName by viewModel.textDeviceName.collectAsState()
@@ -37,7 +37,7 @@ fun HomePage(
                 sizeDeviceList = listSelectedDevice.size,
                 addDeviceToList = { viewModel.addDeviceToList(items) },
                 listDevices = listSelectedDevice,
-                isSending = sendingDeviceId == items.id,
+                isSending = items.id in sendingDeviceIds,
                 onWakeClick = { viewModel.wakeDevice(items) }
             )
         },
