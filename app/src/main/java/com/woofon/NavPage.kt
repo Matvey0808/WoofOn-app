@@ -55,16 +55,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.woofon.components.DeviceCard
-import com.woofon.data.viewmodels.HomeViewModel
-import com.woofon.data.viewmodels.MainViewModel
-import com.woofon.data.viewmodels.ManageKeysViewModel
-import com.woofon.data.viewmodels.Pages
-import com.woofon.data.viewmodels.SSHViewModel
-import com.woofon.data.viewmodels.SettingsViewModel
-import com.woofon.data.viewmodels.models.DeviceModel
-import com.woofon.data.viewmodels.models.SSHModel
+import com.woofon.ui.components.DeviceCard
+import com.woofon.ui.pages.home.HomeViewModel
+import com.woofon.ui.pages.managekeys.ManageKeysViewModel
+import com.woofon.ui.pages.ssh.SSHViewModel
+import com.woofon.ui.pages.settings.SettingsViewModel
+import com.woofon.data.models.DeviceModel
+import com.woofon.data.models.SSHModel
 import com.woofon.theme.WoofOnTheme
+import com.woofon.ui.pages.home.HomeContent
+import com.woofon.ui.pages.home.HomePage
+import com.woofon.ui.pages.settings.SettingsPage
+import com.woofon.ui.pages.ssh.SSHPage
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

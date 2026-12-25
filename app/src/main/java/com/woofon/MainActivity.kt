@@ -9,7 +9,6 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.woofon.data.preferences.ThemeMode
-import com.woofon.data.viewmodels.MainViewModel
 import com.woofon.theme.WoofOnTheme
 
 class MainActivity : ComponentActivity() {

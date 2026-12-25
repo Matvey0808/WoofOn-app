@@ -14,7 +14,8 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
-import com.woofon.data.viewmodels.ManageKeysViewModel
+import com.woofon.ui.pages.managekeys.ManageKeysViewModel
+import com.woofon.ui.pages.managekeys.ManageKeysPage
 
 object NavPage
 object KeyPage
