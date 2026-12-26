@@ -64,4 +64,5 @@ dependencies {
     implementation("org.bouncycastle:bcpkix-jdk18on:1.84")
     implementation("org.bouncycastle:bcutil-jdk18on:1.84")
     implementation("androidx.navigation3:navigation3-ui:1.2.0")
+    implementation("androidx.core:core-splashscreen:1.2.0")
 }

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Theme.App" parent="android:Theme.Material.Light.NoActionBar"></style>
 
-    <style name="Theme.WoofOn" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.WoofOn" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/icon_color</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/woofon_icon</item>
+
+        <item name="postSplashScreenTheme">@style/Theme.App</item>
+    </style>
+
 </resources>

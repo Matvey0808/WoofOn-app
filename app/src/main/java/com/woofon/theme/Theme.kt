@@ -18,7 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 private val DarkColorScheme = darkColorScheme(
     background = Color(0xFF232222),
     onBackground = Color(0xFFC1BEC9),
-    surfaceContainerHighest = Color(0xFFC1BEC9),
+    surfaceContainerHighest = Color(0xFF232222),
     onSurfaceVariant = Color(0xFFC1BEC9),
     surface = Color(0xFF3B2D2D),
     onSurface = Color(0xFFC1BEC9),

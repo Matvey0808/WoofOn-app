@@ -70,7 +70,6 @@ fun DeviceCard(
             ),
         colors = CardDefaults.outlinedCardColors(
             containerColor = containerColor,
-            contentColor = MaterialTheme.colorScheme.surfaceContainerHighest
         ),
         border = if (listDevices.contains(deviceModel)) BorderStroke(
             2.dp,
