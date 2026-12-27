@@ -10,9 +10,12 @@ import com.woofon.data.models.DeviceModel
 import com.woofon.network.sendMagicPacket
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -62,32 +65,32 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _sendingDeviceIds = MutableStateFlow<Set<Int>>(emptySet())
     val sendingDeviceIds: StateFlow<Set<Int>> = _sendingDeviceIds.asStateFlow()
-    fun wakeDevice(device: DeviceModel) {
+    private val _errorWOL = MutableSharedFlow<String>()
+    val errorWOL: SharedFlow<String> = _errorWOL.asSharedFlow()
+    suspend fun wakeDevice(device: DeviceModel) {
         val id = device.id
         sendingCounts[id] = (sendingCounts[id] ?: 0) + 1
         _sendingDeviceIds.value = _sendingDeviceIds.value + id
-        viewModelScope.launch {
+        try {
             try {
-                coroutineScope {
-                    // Сама отправка пакета
-                    launch {
-                        sendMagicPacket(
-                            mac = device.macAddress,
-                            broadcast = device.broadcastAddress,
-                            port = device.port
-                        )
-                    }
-                    launch { delay(MIN_PULSE_DURATION_MS) }
-                }
-                delay(PULSE_TAIL_DURATION_MS)
-            } finally {
-                val remaining = (sendingCounts[id] ?: 1) - 1
-                if (remaining <= 0) {
-                    sendingCounts.remove(id)
-                    _sendingDeviceIds.value = _sendingDeviceIds.value - id
-                } else {
-                    sendingCounts[id] = remaining
-                }
+                sendMagicPacket(
+                    mac = device.macAddress,
+                    broadcast = device.broadcastAddress,
+                    port = device.port
+                )
+            } catch (e: Exception) {
+                _errorWOL.emit("Packet sending error")
+                Log.d("Error", "$e")
+            }
+            delay(MIN_PULSE_DURATION_MS)
+            delay(PULSE_TAIL_DURATION_MS)
+        } finally {
+            val remaining = (sendingCounts[id] ?: 1) - 1
+            if (remaining <= 0) {
+                sendingCounts.remove(id)
+                _sendingDeviceIds.value = _sendingDeviceIds.value - id
+            } else {
+                sendingCounts[id] = remaining
             }
         }
     }
@@ -131,6 +134,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         _listDevices.value = emptyList()
         _selectedPort.value = _ports.value[1]
     }
+
     fun editDeviceCard(deviceModel: DeviceModel) {
         _editingDevice.value = deviceModel
         _textDeviceName.value = deviceModel.title
