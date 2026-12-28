@@ -27,4 +27,6 @@
     <string name="name_ssh">Name</string>
     <string name="username_ssh">Username</string>
     <string name="use_keys">Without key</string>
+    <string name="help_support">Help &amp; Support</string>
+    <string name="github_text">Do you want to help WoofOn?\nSuggest an idea in an issue!</string>
 </resources>

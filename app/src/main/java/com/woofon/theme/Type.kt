@@ -15,21 +15,21 @@ val Typography = Typography(
         fontFamily = science_gothic,
         fontWeight = FontWeight.W400,
         fontSize = 20.sp,
-        lineHeight = 12.sp,
+        lineHeight = 14.sp,
         letterSpacing = 1.sp
     ),
     titleMedium = TextStyle(
         fontFamily = science_gothic,
         fontWeight = FontWeight.W400,
         fontSize = 15.sp,
-        lineHeight = 12.sp,
+        lineHeight = 14.sp,
         letterSpacing = 1.sp
     ),
     titleSmall = TextStyle(
         fontFamily = science_gothic,
         fontWeight = FontWeight.W400,
         fontSize = 13.sp,
-        lineHeight = 12.sp,
+        lineHeight = 14.sp,
         letterSpacing = 1.sp
     )
 )

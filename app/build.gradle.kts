@@ -66,4 +66,5 @@ dependencies {
     implementation("androidx.navigation3:navigation3-ui:1.2.0")
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("br.com.devsrsouza.compose.icons:simple-icons:1.1.1")
 }

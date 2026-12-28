@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Support
+import androidx.compose.material.icons.sharp.Support
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.RadioButton
@@ -22,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -36,6 +39,8 @@ import com.woofon.MainViewModel
 import com.woofon.R
 import com.woofon.theme.Typography
 import com.woofon.theme.WoofOnTheme
+import compose.icons.SimpleIcons
+import compose.icons.simpleicons.Github
 
 @Composable
 fun SettingsPage(viewModelSettings: SettingsViewModel, viewModelMain: MainViewModel) {
@@ -60,6 +65,7 @@ fun SettingsContent(
     switchingTheme: (ThemeMode) -> Unit,
     switchingLanguage: (String) -> Unit
 ) {
+    val uriHandler = LocalUriHandler.current
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -77,22 +83,23 @@ fun SettingsContent(
                     onClick = { toggleDialog(DialogSettings.THEME) }
                 )
         ) {
+            Spacer(Modifier.padding(horizontal = 2.dp))
             Icon(
                 modifier = Modifier.size(42.dp),
                 imageVector = Icons.Default.ColorLens,
                 contentDescription = null
             )
-            Spacer(Modifier.padding(horizontal = 2.dp))
+            Spacer(Modifier.padding(horizontal = 4.dp))
             Column(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.Center
             ) {
-                Text(stringResource(R.string.theme), fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.theme), style = Typography.titleMedium)
                 Text(
                     text = if (selectedTheme.label == "Dark") stringResource(R.string.dark) else if (selectedTheme.label == "Light") stringResource(
                         R.string.light
                     ) else stringResource(R.string.system_theme),
-                    fontSize = 14.sp
+                    style = Typography.titleSmall
                 )
             }
         }
@@ -108,22 +115,84 @@ fun SettingsContent(
                     onClick = { toggleDialog(DialogSettings.LANGUAGE) }
                 )
         ) {
+            Spacer(Modifier.padding(horizontal = 2.dp))
             Icon(
                 modifier = Modifier.size(42.dp),
                 imageVector = Icons.Default.Language,
                 contentDescription = null
             )
-            Spacer(Modifier.padding(horizontal = 2.dp))
+            Spacer(Modifier.padding(horizontal = 4.dp))
             Column(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.Center
             ) {
-                Text(stringResource(R.string.language), fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.language), style = Typography.titleMedium)
                 Text(
                     text = if (selectedLanguage.label == "English") stringResource(R.string.english_language) else if (selectedLanguage.label == "Russian") stringResource(
                         R.string.russian_language
                     ) else stringResource(R.string.system_language),
-                    fontSize = 14.sp
+                    style = Typography.titleSmall
+                )
+            }
+        }
+        Spacer(Modifier.padding(vertical = 12.dp))
+        SettingsCard(
+            1,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(80.dp)
+                .padding(horizontal = 24.dp)
+                .clickable(
+                    interactionSource = null,
+                    indication = null,
+                    onClick = {  }
+                )
+        ) {
+            Spacer(Modifier.padding(horizontal = 2.dp))
+            Icon(
+                modifier = Modifier.size(42.dp),
+                imageVector = Icons.Sharp.Support,
+                contentDescription = null
+            )
+            Spacer(Modifier.padding(horizontal = 4.dp))
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(stringResource(R.string.help_support), style = Typography.titleMedium)
+                Text(
+                    text = "Tg: @mutablevariable",
+                    style = Typography.titleSmall
+                )
+            }
+        }
+        SettingsCard(
+            2,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(80.dp)
+                .padding(horizontal = 24.dp)
+                .clickable(
+                    interactionSource = null,
+                    indication = null,
+                    onClick = { uriHandler.openUri("https://github.com/Matvey0808/WoofOn-app/issues") }
+                )
+        ) {
+            Spacer(Modifier.padding(horizontal = 2.dp))
+            Icon(
+                modifier = Modifier.size(42.dp),
+                imageVector = SimpleIcons.Github,
+                contentDescription = null
+            )
+            Spacer(Modifier.padding(horizontal = 4.dp))
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text("GitHub", style = Typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.github_text),
+                    style = Typography.titleSmall
                 )
             }
         }

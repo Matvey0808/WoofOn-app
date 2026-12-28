@@ -28,4 +28,6 @@
     <string name="name_ssh">Название</string>
     <string name="username_ssh">Пользователь</string>
     <string name="use_keys">Без ключа</string>
+    <string name="help_support">Помощь и Поддержка</string>
+    <string name="github_text">Хотите помочь WoofOn?\nПредложи идею в issue!</string>
 </resources>
