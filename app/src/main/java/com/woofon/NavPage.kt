@@ -52,6 +52,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -159,13 +160,14 @@ private fun NavPageContent(
                     ) {
                         var navCount by remember { mutableIntStateOf(0) }
                         val titleByKey = remember { mutableStateMapOf<Int, String>() }
+                        val settings_text = stringResource(R.string.settings_navbar)
 
                         remember(id) {
                             navCount++
                             titleByKey[navCount] = when (id) {
                                 0 -> "WoofOn"
                                 1 -> "SSH"
-                                else -> "Settings"
+                                else -> settings_text
                             }
                         }
 
@@ -306,7 +308,7 @@ private fun NavPageContent(
                     icon = { Icon(Icons.Default.Settings, contentDescription = null) },
                     label = {
                         Text(
-                            "Settings",
+                            stringResource(R.string.settings_navbar),
                             style = MaterialTheme.typography.titleSmall.copy(fontSize = 12.sp)
                         )
                     }

@@ -41,8 +41,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.woofon.PreviewScreen
+import com.woofon.R
 import com.woofon.ui.components.AddKeyDialog
 import com.woofon.ui.components.EmptyListPlaceholder
 import com.woofon.ui.components.KeyCard
@@ -77,6 +79,7 @@ fun ManageKeysPage(
 ) {
     val context = LocalContext.current
     val uriFile = viewModel.listFilesUri
+    val toast_text = stringResource(R.string.manage_keys_toast)
     val filePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
@@ -87,7 +90,7 @@ fun ManageKeysPage(
             } else {
                 Toast.makeText(
                     context,
-                    "Можно выбрать только текстовый файл",
+                    toast_text,
                     Toast.LENGTH_LONG
                 ).show()
             }
@@ -161,7 +164,7 @@ fun ManageKeysContent(
                             shrinkTowards = Alignment.Start
                         )
                     ) {
-                        Text("SSH keys", style = MaterialTheme.typography.titleLarge)
+                        Text(stringResource(R.string.ssh_keys), style = MaterialTheme.typography.titleLarge)
                     }
                 },
                 navigationIcon = {
@@ -256,7 +259,7 @@ fun ManageKeysContent(
                 }
                 if (listKeys.isEmpty()) {
                     EmptyListPlaceholder(
-                        text = "Нет добавленных SSH-ключей.\nДобавьте первый ключ кнопкой «+»",
+                        text = stringResource(R.string.empty_keys_list),
                         modifier = Modifier.fillMaxSize()
                     )
                 }

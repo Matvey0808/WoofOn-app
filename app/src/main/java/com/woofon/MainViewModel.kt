@@ -2,6 +2,9 @@ package com.woofon
 
 import android.app.Application
 import android.util.Log
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.woofon.data.preferences.Language
@@ -36,7 +39,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     val selectedLanguage: StateFlow<Language> = languagePreferences.language.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
-        initialValue = Language.ENGLISH
+        initialValue = Language.SYSTEM
     )
 
     fun switchingTheme(theme: ThemeMode) {

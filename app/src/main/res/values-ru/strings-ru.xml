@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_device_list">Нет добавленных устройств.\nДобавьте первое устройство кнопкой «+»</string>
+    <string name="empty_ssh_list">Нет добавленных SSH-подключений.\nДобавьте первый разъем «+»</string>
+    <string name="empty_keys_list">Нет добавленных SSH-ключей.\nДобавьте первый ключ кнопкой «+»</string>
+    <string name="settings_navbar">Настройки</string>
+    <string name="add">Добавить</string>
+    <string name="save">Сохранить</string>
+    <string name="language">Язык</string>
+    <string name="theme">Тема</string>
+    <string name="system_theme">Системная</string>
+    <string name="system_language">Системный</string>
+    <string name="dark">Темная</string>
+    <string name="light">Светлая</string>
+    <string name="english_language">Английский</string>
+    <string name="russian_language">Русский</string>
+    <string name="add_device">Добавить Устройство</string>
+    <string name="add_host">Добавить Host</string>
+    <string name="edit_device">Редактировать Устройство</string>
+    <string name="edit_host">Редактировать Host</string>
+    <string name="add_key">Добавить Ключ</string>
+    <string name="ssh_keys">SSH Ключи</string>
+    <string name="manage_keys_toast">Можно выбрать только текстовый файл</string>
+    <string name="error_toast">Ошибка отправки пакета</string>
+    <string name="password">Пароль</string>
+    <string name="device_name">Название</string>
+    <string name="port">Порт</string>
+    <string name="name_ssh">Название</string>
+    <string name="username_ssh">Пользователь</string>
+    <string name="use_keys">Без ключа</string>
+</resources>

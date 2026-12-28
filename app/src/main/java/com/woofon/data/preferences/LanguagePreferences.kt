@@ -14,7 +14,8 @@ import okio.IOException
 
 enum class Language(val label: String) {
     ENGLISH("English"),
-    RUSSIAN("Russian")
+    RUSSIAN("Russian"),
+    SYSTEM("System")
 }
 
 private val Context.languageDataStore: DataStore<Preferences> by preferencesDataStore(
@@ -34,7 +35,7 @@ class LanguagePreferences(private val context: Context) {
         }
         .map { preferences ->
             val storedMode = preferences[languageKey]
-            Language.entries.firstOrNull { it.label == storedMode } ?: Language.ENGLISH
+            Language.entries.firstOrNull { it.label == storedMode } ?: Language.SYSTEM
         }
 
     suspend fun setLanguage(language: Language) {

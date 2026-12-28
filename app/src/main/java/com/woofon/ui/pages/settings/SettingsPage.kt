@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,6 +30,7 @@ import com.woofon.PreviewScreen
 import com.woofon.ui.components.SettingsCard
 import com.woofon.data.preferences.ThemeMode
 import com.woofon.MainViewModel
+import com.woofon.R
 import com.woofon.data.preferences.Language
 import com.woofon.theme.Typography
 import com.woofon.theme.WoofOnTheme
@@ -83,8 +85,13 @@ fun SettingsContent(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.Center
             ) {
-                Text("Theme", fontWeight = FontWeight.Bold)
-                Text(selectedTheme.label, fontSize = 14.sp)
+                Text(stringResource(R.string.theme), fontWeight = FontWeight.Bold)
+                Text(
+                    text = if (selectedTheme.label == "Dark") stringResource(R.string.dark) else if (selectedTheme.label == "Light") stringResource(
+                        R.string.light
+                    ) else stringResource(R.string.system_theme),
+                    fontSize = 14.sp
+                )
             }
         }
         SettingsCard(
@@ -109,8 +116,13 @@ fun SettingsContent(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.Center
             ) {
-                Text("Language", fontWeight = FontWeight.Bold)
-                Text(selectedLanguage.label, fontSize = 14.sp)
+                Text(stringResource(R.string.language), fontWeight = FontWeight.Bold)
+                Text(
+                    text = if (selectedLanguage.label == "English") stringResource(R.string.english_language) else if (selectedLanguage.label == "Russian") stringResource(
+                        R.string.russian_language
+                    ) else stringResource(R.string.system_language),
+                    fontSize = 14.sp
+                )
             }
         }
         when {
@@ -148,8 +160,12 @@ fun SwitchingThemeDialog(
             Column(
                 modifier = Modifier.fillMaxSize()
             ) {
-                Text("Theme", style = Typography.titleLarge, modifier = Modifier.padding(12.dp))
-                Spacer(Modifier.padding(4.dp))
+                Text(
+                    stringResource(R.string.theme),
+                    style = Typography.titleLarge,
+                    modifier = Modifier.padding(12.dp)
+                )
+                Spacer(Modifier.padding(horizontal = 10.dp))
                 radioOptions.forEach { theme ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -159,7 +175,12 @@ fun SwitchingThemeDialog(
                             selected = selectedTheme == theme,
                             onClick = { switchingTheme(theme) }
                         )
-                        Text(theme.label, style = Typography.titleMedium)
+                        Text(
+                            text = if (theme.label == "Dark") stringResource(R.string.dark) else if (theme.label == "Light") stringResource(
+                                R.string.light
+                            ) else stringResource(R.string.system_theme),
+                            style = Typography.titleMedium
+                        )
                     }
                 }
             }
@@ -173,7 +194,7 @@ fun SwitchingLanguage(
     selectedLanguage: Language,
     switchingLanguage: (Language) -> Unit
 ) {
-    val radioOptions = listOf(Language.ENGLISH, Language.RUSSIAN)
+    val radioOptions = listOf(Language.ENGLISH, Language.RUSSIAN, Language.SYSTEM)
     Dialog({ toggleDialog(DialogSettings.LANGUAGE) }) {
         Card(
             modifier = Modifier.size(width = 210.dp, height = 240.dp)
@@ -181,7 +202,11 @@ fun SwitchingLanguage(
             Column(
                 modifier = Modifier.fillMaxSize()
             ) {
-                Text("Language", style = Typography.titleLarge, modifier = Modifier.padding(12.dp))
+                Text(
+                    stringResource(R.string.language),
+                    style = Typography.titleLarge,
+                    modifier = Modifier.padding(12.dp)
+                )
                 Spacer(Modifier.padding(4.dp))
                 radioOptions.forEach { language ->
                     Row(
@@ -192,7 +217,12 @@ fun SwitchingLanguage(
                             selected = selectedLanguage == language,
                             onClick = { switchingLanguage(language) }
                         )
-                        Text(language.label, style = Typography.titleMedium)
+                        Text(
+                            text = if (language.label == "English") stringResource(R.string.english_language) else if (language.label == "Russian") stringResource(
+                                R.string.russian_language
+                            ) else stringResource(R.string.system_language),
+                            style = Typography.titleMedium
+                        )
                     }
                 }
             }

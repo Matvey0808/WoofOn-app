@@ -26,8 +26,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
+import com.woofon.R
 import com.woofon.ui.pages.managekeys.ManageKeysViewModel
 import com.woofon.ui.pages.ssh.SSHViewModel
 
@@ -55,7 +57,7 @@ fun SelectedKeyCard(viewModel: SSHViewModel) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                viewModel.selectedKey.collectAsState().value?.title ?: "Do not use keys",
+                viewModel.selectedKey.collectAsState().value?.title ?: stringResource(R.string.use_keys),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(horizontal = 12.dp)
             )
@@ -82,7 +84,7 @@ fun KeysDropdownMenu(viewModel: SSHViewModel, viewModelManageKey: ManageKeysView
             containerColor = MaterialTheme.colorScheme.background
         ) {
             DropdownMenuItem(
-                text = { Text("Do not use keys", style = MaterialTheme.typography.titleSmall) },
+                text = { Text(stringResource(R.string.use_keys), style = MaterialTheme.typography.titleSmall) },
                 onClick = { viewModel.selectKeyInMenu(notKeys = true) }
             )
             keyList.forEach { element ->

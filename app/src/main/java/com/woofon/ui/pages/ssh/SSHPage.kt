@@ -10,7 +10,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import com.woofon.PreviewScreen
+import com.woofon.R
 import com.woofon.ui.components.EmptyListPlaceholder
 import com.woofon.ui.components.PasswordDialog
 import com.woofon.ui.components.SSHCard
@@ -82,7 +84,7 @@ fun SSHContent(
         }
         if (sshList.isEmpty()) {
             EmptyListPlaceholder(
-                text = "Нет добавленных SSH-подключений.\nДобавьте первое подключение кнопкой «+»",
+                text = stringResource(R.string.empty_ssh_list),
                 modifier = Modifier.fillMaxSize()
             )
         }

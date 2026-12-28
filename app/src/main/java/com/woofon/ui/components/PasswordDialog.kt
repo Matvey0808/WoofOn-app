@@ -21,8 +21,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.woofon.R
 import com.woofon.ui.pages.ssh.SSHViewModel
 import com.woofon.ui.pages.ssh.TagTextFieldSSH
 
@@ -40,7 +42,7 @@ fun PasswordDialog(viewModel: SSHViewModel, tag: TagTextFieldSSH) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    "Password",
+                    stringResource(R.string.password),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.padding(vertical = 14.dp)
                 )
@@ -55,7 +57,7 @@ fun PasswordDialog(viewModel: SSHViewModel, tag: TagTextFieldSSH) {
                         focusedIndicatorColor = MaterialTheme.colorScheme.surface
                     ),
                     modifier = Modifier.padding(horizontal = 26.dp, vertical = 6.dp),
-                    label = { Text("password", style = MaterialTheme.typography.titleSmall) },
+                    label = { Text(stringResource(R.string.password), style = MaterialTheme.typography.titleSmall) },
                     value = viewModel.textPassword.collectAsState().value,
                     onValueChange = {
                         viewModel.textInField(
@@ -86,7 +88,7 @@ fun PasswordDialog(viewModel: SSHViewModel, tag: TagTextFieldSSH) {
                             contentColor = MaterialTheme.colorScheme.onSurface
                         )
                     ) {
-                        Text("Add", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.add), style = MaterialTheme.typography.titleSmall)
                     }
                 }
             }

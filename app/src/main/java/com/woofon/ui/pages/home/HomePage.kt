@@ -16,7 +16,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import com.woofon.PreviewScreen
+import com.woofon.R
 import com.woofon.ui.components.DeviceDialog
 import com.woofon.ui.components.EmptyListPlaceholder
 import com.woofon.ui.components.DeviceCard
@@ -42,6 +44,7 @@ fun HomePage(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     var currentErrorToast by remember { mutableStateOf<Toast?>(null) }
+    val error_toast = stringResource(R.string.error_toast)
 
     HomeContent(
         devices = devices,
@@ -81,7 +84,7 @@ fun HomePage(
                 currentErrorToast?.cancel()
                 currentErrorToast = Toast.makeText(
                     context,
-                    error,
+                    error_toast,
                     Toast.LENGTH_LONG
                 ).apply { show() }
             }
@@ -102,7 +105,7 @@ fun HomeContent(
         }
         if (devices.isEmpty()) {
             EmptyListPlaceholder(
-                text = "Нет добавленных устройств.\nДобавьте первое устройство кнопкой «+»",
+                text = stringResource(R.string.empty_device_list),
                 modifier = Modifier.fillMaxSize()
             )
         }

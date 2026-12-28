@@ -1,3 +1,30 @@
 <resources>
-    <string name="app_name">WoofOn</string>
+    <string name="empty_device_list">No devices added.\nUse the «+» key to add a device</string>
+    <string name="empty_ssh_list">No SSH connections have been added.\nAdd your first connection using the «+» button</string>
+    <string name="empty_keys_list">No SSH keys have been added.\nAdd your first key using the "+" button</string>
+    <string name="settings_navbar">Settings</string>
+    <string name="add">Add</string>
+    <string name="save">Save</string>
+    <string name="language">Language</string>
+    <string name="theme">Theme</string>
+    <string name="system_theme">System</string>
+    <string name="system_language">System</string>
+    <string name="dark">Dark</string>
+    <string name="light">Light</string>
+    <string name="english_language">English</string>
+    <string name="russian_language">Russian</string>
+    <string name="add_device">Add Device</string>
+    <string name="add_host">Add Host</string>
+    <string name="edit_device">Edit Device</string>
+    <string name="edit_host">Edit Host</string>
+    <string name="add_key">Add Key</string>
+    <string name="ssh_keys">SSH Keys</string>
+    <string name="manage_keys_toast">You can only select a text file</string>
+    <string name="error_toast">Packet sending error</string>
+    <string name="password">Password</string>
+    <string name="device_name">Device Name</string>
+    <string name="port">Port</string>
+    <string name="name_ssh">Name</string>
+    <string name="username_ssh">Username</string>
+    <string name="use_keys">Without key</string>
 </resources>

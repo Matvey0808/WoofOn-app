@@ -15,10 +15,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.woofon.R
 import com.woofon.ui.pages.home.TagsTextField
 import com.woofon.data.models.DeviceModel
 
@@ -51,7 +53,7 @@ fun DeviceDialog(
     val isEditing = isEdit != null
     val fields = listOf(
         WoLFieldData(
-            label = "Device Name",
+            label = stringResource(R.string.device_name),
             tag = TagsTextField.DEVICE,
             state = deviceName,
             error = 0,
@@ -85,7 +87,7 @@ fun DeviceDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    if (isEditing) "Edit Device" else "Add Device",
+                    if (isEditing) stringResource(R.string.edit_device) else stringResource(R.string.add_device),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.padding(vertical = 14.dp)
                 )
@@ -108,7 +110,7 @@ fun DeviceDialog(
                         .padding(horizontal = 26.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Port", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.port), style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.padding(vertical = 10.dp))
                     ports.forEach { text ->
                         RadioButton(
@@ -122,11 +124,11 @@ fun DeviceDialog(
                     onClick = { saveDeviceCard() },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 10.dp),
+                        .padding(10.dp),
                     shape = RoundedCornerShape(6.dp),
                 ) {
                     Text(
-                        if (isEditing) "Save" else "Add",
+                        if (isEditing) stringResource(R.string.save) else stringResource(R.string.add),
                         style = MaterialTheme.typography.titleSmall
                     )
                 }

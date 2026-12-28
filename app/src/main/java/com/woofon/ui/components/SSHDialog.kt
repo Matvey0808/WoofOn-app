@@ -16,8 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.woofon.R
 import com.woofon.ui.pages.managekeys.ManageKeysViewModel
 import com.woofon.ui.pages.ssh.SSHViewModel
 import com.woofon.ui.pages.ssh.TagTextFieldSSH
@@ -34,13 +36,13 @@ fun SSHDialog(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel)
     val isEditing = viewModel.editingDevice.collectAsState().value != null
     val fields = listOf(
         SSHFieldData(
-            label = "name",
+            label = stringResource(R.string.name_ssh),
             state = viewModel.textDeviceName.collectAsState().value,
             tag = TagTextFieldSSH.DEVICE,
             error = 0
         ),
         SSHFieldData(
-            label = "username",
+            label = stringResource(R.string.username_ssh),
             state = viewModel.textUsername.collectAsState().value,
             tag = TagTextFieldSSH.USERNAME,
             error = 1
@@ -52,7 +54,7 @@ fun SSHDialog(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel)
             error = 2
         ),
         SSHFieldData(
-            label = "port",
+            label = stringResource(R.string.port),
             state = viewModel.textPort.collectAsState().value,
             tag = TagTextFieldSSH.PORT,
             error = 3
@@ -70,7 +72,7 @@ fun SSHDialog(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel)
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = if (isEditing) "Edit Host" else "Add Host",
+                    text = if (isEditing) stringResource(R.string.edit_host) else stringResource(R.string.add_host),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.padding(vertical = 14.dp)
                 )
@@ -107,7 +109,7 @@ fun SSHDialog(viewModel: SSHViewModel, viewModelManageKeys: ManageKeysViewModel)
                     )
                 ) {
                     Text(
-                        text = if (isEditing) "Save" else "Add",
+                        text = if (isEditing) stringResource(R.string.save) else stringResource(R.string.add),
                         style = MaterialTheme.typography.titleSmall
                     )
                 }

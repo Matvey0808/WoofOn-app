@@ -23,9 +23,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.woofon.R
 import com.woofon.ui.pages.managekeys.ManageKeysViewModel
 
 @Composable
@@ -45,7 +47,7 @@ fun AddKeyDialog(viewModel: ManageKeysViewModel, key: String) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    "Add Key",
+                    stringResource(R.string.add_key),
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.padding(vertical = 14.dp)
                 )
@@ -94,7 +96,7 @@ fun AddKeyDialog(viewModel: ManageKeysViewModel, key: String) {
                             contentColor = MaterialTheme.colorScheme.onSurface
                         )
                     ) {
-                        Text("Add", style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.add), style = MaterialTheme.typography.titleSmall)
                     }
                 }
             }
