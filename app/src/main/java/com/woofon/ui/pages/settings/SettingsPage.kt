@@ -1,5 +1,6 @@
 package com.woofon.ui.pages.settings
 
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,12 +27,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.core.os.LocaleListCompat
+import com.woofon.Language
 import com.woofon.PreviewScreen
 import com.woofon.ui.components.SettingsCard
 import com.woofon.data.preferences.ThemeMode
 import com.woofon.MainViewModel
 import com.woofon.R
-import com.woofon.data.preferences.Language
 import com.woofon.theme.Typography
 import com.woofon.theme.WoofOnTheme
 
@@ -56,7 +58,7 @@ fun SettingsContent(
     selectedTheme: ThemeMode,
     selectedLanguage: Language,
     switchingTheme: (ThemeMode) -> Unit,
-    switchingLanguage: (Language) -> Unit
+    switchingLanguage: (String) -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -142,7 +144,15 @@ fun SettingsContent(
 @Composable
 private fun SettingsPagePreview() {
     WoofOnTheme {
-        SettingsContent({}, false, false, ThemeMode.DARK, Language.ENGLISH, {}, {})
+        SettingsContent(
+            {},
+            false,
+            false,
+            ThemeMode.DARK,
+            Language.ENGLISH,
+            {},
+            {}
+        )
     }
 }
 
@@ -192,9 +202,13 @@ fun SwitchingThemeDialog(
 fun SwitchingLanguage(
     toggleDialog: (DialogSettings) -> Unit,
     selectedLanguage: Language,
-    switchingLanguage: (Language) -> Unit
+    switchingLanguage: (String) -> Unit
 ) {
-    val radioOptions = listOf(Language.ENGLISH, Language.RUSSIAN, Language.SYSTEM)
+    val appLocales = AppCompatDelegate.getApplicationLocales()
+    val currentLocaleTag = appLocales.get(0)?.toLanguageTag() ?: ""
+
+    val radioOptions =
+        listOf("en" to Language.ENGLISH, "ru" to Language.RUSSIAN, "" to Language.SYSTEM)
     Dialog({ toggleDialog(DialogSettings.LANGUAGE) }) {
         Card(
             modifier = Modifier.size(width = 210.dp, height = 240.dp)
@@ -208,14 +222,19 @@ fun SwitchingLanguage(
                     modifier = Modifier.padding(12.dp)
                 )
                 Spacer(Modifier.padding(4.dp))
-                radioOptions.forEach { language ->
+                radioOptions.forEach { (tag, language) ->
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         RadioButton(
-                            selected = selectedLanguage == language,
-                            onClick = { switchingLanguage(language) }
+                            selected = currentLocaleTag == tag,
+                            onClick = {
+                                switchingLanguage(tag)
+                                AppCompatDelegate.setApplicationLocales(
+                                    LocaleListCompat.forLanguageTags(tag)
+                                )
+                            }
                         )
                         Text(
                             text = if (language.label == "English") stringResource(R.string.english_language) else if (language.label == "Russian") stringResource(

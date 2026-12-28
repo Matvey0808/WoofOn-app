@@ -7,8 +7,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.woofon.data.preferences.Language
-import com.woofon.data.preferences.LanguagePreferences
 import com.woofon.data.preferences.ThemeMode
 import com.woofon.data.preferences.ThemePreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,9 +22,14 @@ enum class Pages {
     SETTINGS
 }
 
+enum class Language(val label: String) {
+    ENGLISH("English"),
+    RUSSIAN("Russian"),
+    SYSTEM("System")
+}
+
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val themePreferences = ThemePreferences(application)
-    private val languagePreferences = LanguagePreferences(application)
     private val _idPage = MutableStateFlow(0)
     private val _selected = MutableStateFlow(Pages.WOL)
     val idPage: StateFlow<Int> = _idPage.asStateFlow()
@@ -36,11 +39,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         started = SharingStarted.Eagerly,
         initialValue = ThemeMode.SYSTEM
     )
-    val selectedLanguage: StateFlow<Language> = languagePreferences.language.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.Eagerly,
-        initialValue = Language.SYSTEM
-    )
+    private val _selectedLanguage = MutableStateFlow<Language>(Language.SYSTEM)
+    val selectedLanguage: StateFlow<Language> = _selectedLanguage.asStateFlow()
 
     fun switchingTheme(theme: ThemeMode) {
         viewModelScope.launch {
@@ -48,9 +48,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun switchingLanguage(language: Language) {
+    fun switchingLanguage(tag: String) {
         viewModelScope.launch {
-            languagePreferences.setLanguage(language)
+            when (tag) {
+                "en" -> { _selectedLanguage.value = Language.ENGLISH }
+                "ru" -> { _selectedLanguage.value = Language.RUSSIAN }
+                "" -> { _selectedLanguage.value = Language.SYSTEM }
+            }
         }
     }
 
