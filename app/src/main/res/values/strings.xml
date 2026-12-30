@@ -29,4 +29,6 @@
     <string name="use_keys">Without key</string>
     <string name="help_support">Help &amp; Support</string>
     <string name="github_text">Do you want to help WoofOn?\nSuggest an idea in an issue!</string>
+    <string name="about">About</string>
+    <string name="about_text">About the developer and WoofOn</string>
 </resources>

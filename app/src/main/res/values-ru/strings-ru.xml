@@ -30,4 +30,6 @@
     <string name="use_keys">Без ключа</string>
     <string name="help_support">Помощь и Поддержка</string>
     <string name="github_text">Хотите помочь WoofOn?\nПредложи идею в issue!</string>
+    <string name="about">О нас</string>
+    <string name="about_text">О разработчике и WoofOn</string>
 </resources>

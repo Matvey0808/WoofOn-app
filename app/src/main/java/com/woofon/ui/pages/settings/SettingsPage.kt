@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ColorLens
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Support
 import androidx.compose.material.icons.sharp.Support
@@ -192,6 +193,36 @@ fun SettingsContent(
                 Text("GitHub", style = Typography.titleMedium)
                 Text(
                     text = stringResource(R.string.github_text),
+                    style = Typography.titleSmall
+                )
+            }
+        }
+        SettingsCard(
+            3,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(80.dp)
+                .padding(horizontal = 24.dp)
+                .clickable(
+                    interactionSource = null,
+                    indication = null,
+                    onClick = { }
+                )
+        ) {
+            Spacer(Modifier.padding(horizontal = 2.dp))
+            Icon(
+                modifier = Modifier.size(42.dp),
+                imageVector = Icons.Default.Info,
+                contentDescription = null
+            )
+            Spacer(Modifier.padding(horizontal = 4.dp))
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(stringResource(R.string.about), style = Typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.about_text),
                     style = Typography.titleSmall
                 )
             }
