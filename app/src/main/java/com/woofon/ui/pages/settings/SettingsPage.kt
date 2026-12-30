@@ -44,7 +44,7 @@ import compose.icons.SimpleIcons
 import compose.icons.simpleicons.Github
 
 @Composable
-fun SettingsPage(viewModelSettings: SettingsViewModel, viewModelMain: MainViewModel) {
+fun SettingsPage(viewModelSettings: SettingsViewModel, viewModelMain: MainViewModel, toAboutPage: () -> Unit) {
     SettingsContent(
         toggleDialog = viewModelSettings::toggleDialog,
         isActiveThemeDialog = viewModelSettings.isActiveThemeDialog.collectAsState().value,
@@ -52,7 +52,8 @@ fun SettingsPage(viewModelSettings: SettingsViewModel, viewModelMain: MainViewMo
         selectedTheme = viewModelMain.selectedTheme.collectAsState().value,
         selectedLanguage = viewModelMain.selectedLanguage.collectAsState().value,
         switchingTheme = viewModelMain::switchingTheme,
-        switchingLanguage = viewModelMain::switchingLanguage
+        switchingLanguage = viewModelMain::switchingLanguage,
+        toAboutPage = toAboutPage
     )
 }
 
@@ -64,7 +65,8 @@ fun SettingsContent(
     selectedTheme: ThemeMode,
     selectedLanguage: Language,
     switchingTheme: (ThemeMode) -> Unit,
-    switchingLanguage: (String) -> Unit
+    switchingLanguage: (String) -> Unit,
+    toAboutPage: () -> Unit
 ) {
     val uriHandler = LocalUriHandler.current
     Column(
@@ -206,7 +208,7 @@ fun SettingsContent(
                 .clickable(
                     interactionSource = null,
                     indication = null,
-                    onClick = { }
+                    onClick = { toAboutPage() }
                 )
         ) {
             Spacer(Modifier.padding(horizontal = 2.dp))
@@ -250,6 +252,7 @@ private fun SettingsPagePreview() {
             false,
             ThemeMode.DARK,
             Language.ENGLISH,
+            {},
             {},
             {}
         )

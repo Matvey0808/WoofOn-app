@@ -13,16 +13,25 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavEntry
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.woofon.ui.pages.about.AboutPage
 import com.woofon.ui.pages.managekeys.ManageKeysViewModel
 import com.woofon.ui.pages.managekeys.ManageKeysPage
+import kotlinx.serialization.Serializable
 
-object NavPage
-object KeyPage
+@Serializable
+data object NavPage : NavKey
+@Serializable
+data object KeyPage : NavKey
+@Serializable
+object AboutPage : NavKey
 
 @Composable
 fun AppNav(viewModelManageKeys: ManageKeysViewModel = viewModel()) {
-    val backStack = remember { mutableStateListOf<Any>(NavPage) }
+    val backStack = rememberNavBackStack(NavPage)
 
     NavDisplay(
         transitionSpec = { fadeIn(tween(300)) togetherWith ExitTransition.None },
@@ -30,30 +39,40 @@ fun AppNav(viewModelManageKeys: ManageKeysViewModel = viewModel()) {
         predictivePopTransitionSpec = { EnterTransition.None togetherWith fadeOut(tween(300)) },
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
-        entryProvider = { key ->
-            when (key) {
-                is NavPage -> NavEntry(key) {
-                    NavPage(toContent = {
-                        if (!backStack.contains(KeyPage)) {
-                            backStack.add(KeyPage)
-                        }
-                    })
-                }
-                is KeyPage -> NavEntry(key) {
-                    ManageKeysPage(
-                        toContent = {
-                            backStack.remove(KeyPage)
-                        },
-                        viewModel = viewModelManageKeys
-                    )
-                }
-
-                else -> NavEntry(Unit) {
+        entryProvider = entryProvider(
+            fallback = { key ->
+                NavEntry(key) {
                     Text(
                         "Unknown route",
                         style = MaterialTheme.typography.titleSmall
                     )
                 }
+            }
+        ) {
+            entry<NavPage> {
+                NavPage(
+                    toContent = {
+                        if (!backStack.contains(KeyPage)) {
+                            backStack.add(KeyPage)
+                        }
+                    },
+                    toAboutPage = {
+                        if (!backStack.contains(AboutPage)) {
+                            backStack.add(AboutPage)
+                        }
+                    }
+                )
+            }
+            entry<KeyPage> {
+                ManageKeysPage(
+                    toContent = {
+                        backStack.remove(KeyPage)
+                    },
+                    viewModel = viewModelManageKeys
+                )
+            }
+            entry<AboutPage> {
+                AboutPage()
             }
         }
     )

@@ -77,14 +77,15 @@ fun NavPage(
     viewModelSSH: SSHViewModel = viewModel(),
     viewModelManageKeys: ManageKeysViewModel = viewModel(),
     viewModelSettings: SettingsViewModel = viewModel(),
-    toContent: () -> Unit
+    toContent: () -> Unit,
+    toAboutPage: () -> Unit
 ) {
     val id by mainViewModel.idPage.collectAsState()
     val selected by mainViewModel.selected.collectAsState()
     val pages = listOf<@Composable () -> Unit>(
         { HomePage(viewModel = viewModelHome) },
         { SSHPage(viewModelSSH, viewModelManageKeys) },
-        { SettingsPage(viewModelSettings, mainViewModel) }
+        { SettingsPage(viewModelSettings, mainViewModel, toAboutPage) }
     )
     val isSelectHome by viewModelHome.isSelect.collectAsState()
     val isSelectSSH by viewModelSSH.isSelect.collectAsState()

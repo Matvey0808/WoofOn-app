@@ -32,4 +32,6 @@
     <string name="github_text">Хотите помочь WoofOn?\nПредложи идею в issue!</string>
     <string name="about">О нас</string>
     <string name="about_text">О разработчике и WoofOn</string>
+    <string name="about_greeting">Привет, я Матвей</string>
+    <string name="about_main_text">Я разрабатываю мобильные приложения для Android всего лишь 2 года, и WoofOn одно из тех приложений, которое я смог довести до конца. Проект открыт на GitHub, вы всегда можете предложить свою идею!</string>
 </resources>

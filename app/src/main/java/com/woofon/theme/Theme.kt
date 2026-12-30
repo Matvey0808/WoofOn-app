@@ -30,6 +30,7 @@ private val DarkColorScheme = darkColorScheme(
     onSecondaryContainer = Color(0xFFC1BEC9),
     secondaryContainer = Color(0xFF3B2D2D),
     onTertiary = Color.White,
+    outline = Color(0xFFC1BEC9)
 )
 
 private val LightColorScheme =  lightColorScheme(
@@ -47,6 +48,7 @@ private val LightColorScheme =  lightColorScheme(
     onSecondaryContainer = Color(0xFFC1BEC9),
     secondaryContainer = Color(0xFFA45F5F),
     onTertiary = Color.White,
+    outline = Color(0xFFC1BEC9)
 )
 
 @Composable
